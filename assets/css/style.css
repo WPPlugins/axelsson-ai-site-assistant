@@ -1,0 +1,127 @@
+/* 
+ * AxG AI Site Assistant - Styles
+ * Responsive Floating Chat Bubble & Window Styling
+ */
+
+#ax-chat-wrapper {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999999;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+#ax-chat-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+#ax-chat-toggle:hover {
+    transform: scale(1.05);
+}
+
+#ax-chat-box {
+    width: 370px;
+    height: 480px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    position: absolute;
+    bottom: 75px;
+    right: 0;
+    border: 1px solid #eaeaea;
+}
+
+#ax-chat-head {
+    color: #ffffff;
+    padding: 15px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#ax-chat-close {
+    cursor: pointer;
+    font-size: 20px;
+    line-height: 1;
+}
+
+#ax-chat-logs {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #fdfdfd;
+}
+
+.ax-msg {
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+    max-width: 80%;
+    word-wrap: break-word;
+}
+
+.ax-user {
+    color: #ffffff;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+}
+
+.ax-bot {
+    background: #f1f1f1;
+    color: #333333;
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+}
+
+#ax-chat-input-row {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #eaeaea;
+    background: #ffffff;
+}
+
+#ax-chat-input {
+    flex: 1;
+    border: 1px solid #eaeaea;
+    padding: 10px;
+    border-radius: 20px;
+    outline: none;
+    font-size: 14px;
+}
+
+#ax-chat-send {
+    color: #ffffff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    margin-left: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 480px) {
+    #ax-chat-box {
+        width: calc(100vw - 40px);
+        height: calc(100vh - 120px);
+        bottom: 75px;
+        right: 0;
+    }
+}
