@@ -3,7 +3,7 @@ Contributors: mathiasax
 Tags: chatbot, ai assistant, chat bubble, customer support, dialogflow
 Requires at least: 5.0
 Tested up to: 7.0
-Stable tag: 6.7.4
+Stable tag: 6.7.5
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -47,12 +47,16 @@ This plugin connects to a third-party API to process and relay your website chat
 == Frequently Asked Questions ==
 
 = Do I need a Google Cloud account? =
-No! You can generate a free 15-day trial bot directly on axelsson.graphics, receive your custom Agent ID, and paste it into this plugin to be live in seconds!
+No! You can generate a free 30-day trial bot directly on axelsson.graphics, receive your custom Agent ID, and paste it into this plugin to be live in seconds!
 
 = Is my data secure? =
 Yes. All communication is routed securely via an authenticated proxy, protecting your site and your users.
 
 == Changelog ==
+
+= 6.7.5 =
+*   Extended the default free trial test period from 15 days to 30 days, updated across all localization segments (English, Swedish, German) and the plugin documentation.
+*   Bumped release version.
 
 = 6.7.4 =
 *   Translated settings panel entirely to English, updated Client Slug placeholder to use 'domainname', and unified fallback chat titles to 'AI Assistant' for full international compliance.

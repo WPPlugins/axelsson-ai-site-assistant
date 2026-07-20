@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AxG AI Site Assistant
  * Description: The elegant, floating AI Chatbot bubble for your website, securely connected to Axelsson Graphics AI service. [axgai_chat]
- * Version: 6.7.4
+ * Version: 6.7.5
  * Author: Axelsson Graphics
  * Author URI: https://axelsson.graphics
  * License: GPLv2 or later
@@ -57,7 +57,7 @@ function axgai_options_page() {
     
     // Pricing Translation Variables
     $pricing_title = "Upgrade to Premium & Go Unlimited! 🚀💸";
-    $pricing_desc = "Your 15-day free test period is active with a limit of 50 requests/day. Upgrade to one of our premium packages below to unlock unlimited messages, custom styling, advanced training, and 24/7 dedicated support!";
+    $pricing_desc = "Your 30-day free test period is active with a limit of 50 requests/day. Upgrade to one of our premium packages below to unlock unlimited messages, custom styling, advanced training, and 24/7 dedicated support!";
     
     $bronze_title = "Bronze (Basic)";
     $bronze_btn = "Upgrade to Bronze";
@@ -86,7 +86,7 @@ function axgai_options_page() {
         $email_desc = "Den e-postadress som boten ber besökaren kontakta om den inte har svar på en fråga.";
         
         $pricing_title = "Uppgradera till Premium & ta bort alla begränsningar! 🚀💸";
-        $pricing_desc = "Din 15-dagars testperiod är aktiv med en gräns på 50 förfrågningar/dygn. Välj ett av våra premium-paket nedan för att låsa upp obegränsade meddelanden, skräddarsydd PDF-träning och dedikerad personlig support!";
+        $pricing_desc = "Din 30-dagars testperiod är aktiv med en gräns på 50 förfrågningar/dygn. Välj ett av våra premium-paket nedan för att låsa upp obegränsade meddelanden, skräddarsydd PDF-träning och dedikerad personlig support!";
         $bronze_title = "Brons (Bas)";
         $bronze_btn = "Uppgradera till Brons";
         $silver_title = "Silver (Proffs) ⭐";
@@ -108,7 +108,7 @@ function axgai_options_page() {
         $email_desc = "Die E-Mail-Adresse, die Ihr Chatbot Besucher bitten wird zu kontaktieren, wenn er die Antwort auf eine Frage weiß.";
         
         $pricing_title = "Upgrade auf Premium & Unbegrenzt nutzen! 🚀💸";
-        $pricing_desc = "Ihr kostenloser 15-Tage-Testzeitraum ist aktiv (Limit: 50 Anfragen/Tag). Wählen Sie eines unserer Premium-Pakete, um unbegrenzte Nachrichten, PDF-Training und Support freizuschalten!";
+        $pricing_desc = "Ihr kostenloser 30-Tage-Testzeitraum ist aktiv (Limit: 50 Anfragen/Tag). Wählen Sie eines unserer Premium-Pakete, um unbegrenzte Nachrichten, PDF-Training und Support freizuschalten!";
         $bronze_title = "Bronze (Basis)";
         $bronze_btn = "Auf Bronze upgraden";
         $silver_title = "Silber (Profi) ⭐";
@@ -314,9 +314,9 @@ function axgai_enqueue_assets() {
         return; // Only load scripts if Agent ID is configured
     }
 
-    // Version bumped to '6.7.4' to force browser cash refreshing instantly
-    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.7.4' );
-    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.7.4', true );
+    // Version bumped to '6.7.5' to force browser cash refreshing instantly
+    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.7.5' );
+    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.7.5', true );
 
     // Safely serialize and pass local settings from PHP database directly to javascript
     wp_localize_script( 'axgai-script', 'axgai_settings', array(
