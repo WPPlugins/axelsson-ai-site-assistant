@@ -16,6 +16,47 @@ function axToggleChat() {
     }
 }
 
+function axParseMarkdown(text) {
+    if (!text) return '';
+    
+    // Escape standard HTML tags for security
+    let html = text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+        
+    // 1. Bold: **text** -> <strong>text</strong>
+    html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    
+    // 2. Italic: *text* -> <em>text</em>
+    html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
+    
+    // 3. Links: [text](url) -> anchor tags
+    html = html.replace(/\[(.*?)\]\((https?:\/\/.*?)\)/g, '<a href="$2" target="_blank" class="ax-chat-link" style="color: #06b6d4; text-decoration: underline; font-weight: bold;" rel="noopener noreferrer">$1</a>');
+    
+    // 4. Raw URLs -> clickable links (Safari-compatible masking logic, avoiding lookbehind)
+    var tempLinks = [];
+    html = html.replace(/<a [^>]*>.*?<\/a>/g, function(match) {
+        tempLinks.push(match);
+        return '___AX_LINK_PLACEHOLDER_' + (tempLinks.length - 1) + '___';
+    });
+    
+    var urlRegex = /(https?:\/\/[^\s<]+)/g;
+    html = html.replace(urlRegex, '<a href="$1" target="_blank" class="ax-chat-link" style="color: #06b6d4; text-decoration: underline; font-weight: bold;" rel="noopener noreferrer">$1</a>');
+    
+    html = html.replace(/___AX_LINK_PLACEHOLDER_(\d+)___/g, function(match, id) {
+        return tempLinks[parseInt(id)];
+    });
+    
+    // 5. Bullet lists
+    html = html.replace(/^\s*\*\s+(.*?)$/gm, '• $1');
+    
+    // 6. Line breaks
+    html = html.replace(/\n/g, '<br>');
+    
+    return html;
+}
+
 function axAppend(text, sender) {
     const logs = document.getElementById('ax-chat-logs');
     const div = document.createElement('div');
@@ -23,7 +64,7 @@ function axAppend(text, sender) {
     if (sender === 'user') {
         div.style.backgroundColor = axgai_settings.color_theme;
     }
-    div.textContent = text;
+    div.innerHTML = axParseMarkdown(text);
     logs.appendChild(div);
     logs.scrollTop = logs.scrollHeight;
 }

@@ -2,8 +2,8 @@
 Contributors: mathiasax
 Tags: chatbot, ai assistant, chat bubble, customer support, dialogflow
 Requires at least: 5.0
-Tested up to: 7.0
-Stable tag: 6.7.5
+Tested up to: 7.0.3
+Stable tag: 6.7.7
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -53,6 +53,14 @@ No! You can generate a free 30-day trial bot directly on axelsson.graphics, rece
 Yes. All communication is routed securely via an authenticated proxy, protecting your site and your users.
 
 == Changelog ==
+
+= 6.7.7 =
+*   Update: Fully tested and verified compatible with WordPress 7.0.3.
+*   Enhancement: Bumped asset cache-busters to prevent browser caching.
+
+= 6.7.6 =
+*   Fix: Embedded lightweight Markdown parser to cleanly translate raw formatting and product links into beautiful HTML anchor tags and bold elements.
+*   Enhancement: Refactored asset enqueues with updated cache-buster parameters.
 
 = 6.7.5 =
 *   Extended the default free trial test period from 15 days to 30 days, updated across all localization segments (English, Swedish, German) and the plugin documentation.
