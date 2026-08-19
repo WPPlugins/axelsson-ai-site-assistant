@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AxG AI Site Assistant
  * Description: The elegant, floating AI Chatbot bubble for your website, securely connected to Axelsson Graphics AI service. [axgai_chat]
- * Version: 6.7.7
+ * Version: 6.7.8
  * Author: Axelsson Graphics
  * Author URI: https://axelsson.graphics
  * License: GPLv2 or later
@@ -35,6 +35,9 @@ function axgai_settings_init() {
     register_setting( 'axgai_settings_group', 'axgai_color_theme', array( 'sanitize_callback' => 'sanitize_hex_color' ) );
     register_setting( 'axgai_settings_group', 'axgai_slug', array( 'sanitize_callback' => 'sanitize_text_field' ) );
     register_setting( 'axgai_settings_group', 'axgai_contact_email', array( 'sanitize_callback' => 'sanitize_email' ) ); // Added dynamic custom contact email!
+    register_setting( 'axgai_settings_group', 'axgai_trigger_inactivity', array( 'type' => 'boolean', 'sanitize_callback' => 'absint' ) );
+    register_setting( 'axgai_settings_group', 'axgai_trigger_scroll', array( 'type' => 'boolean', 'sanitize_callback' => 'absint' ) );
+    register_setting( 'axgai_settings_group', 'axgai_trigger_exit', array( 'type' => 'boolean', 'sanitize_callback' => 'absint' ) );
 }
 
 function axgai_options_page() {
@@ -54,6 +57,12 @@ function axgai_options_page() {
     $title_desc = "The header title shown at the top of the open chat window.";
     $color_desc = "The color of your floating chat bubble, send button, and user messages.";
     $email_desc = "The email address your chatbot will ask visitors to contact if it does not know the answer to a question.";
+    
+    $triggers_title = "Proactive Sales Triggers";
+    $trigger_inactivity_lbl = "Inactivity Trigger (45s) - Opens the chat after 45 seconds of idle time.";
+    $trigger_scroll_lbl = "Deep Scroll Trigger (>75%) - Opens the chat when the user scrolls past 75% of the page.";
+    $trigger_exit_lbl = "Exit Intent Trigger - Opens the chat with a 10% discount offer when the user is about to leave.";
+    $triggers_desc = "Enable or disable individual sales-driving triggers. All triggers are deactivated by default.";
     
     // Pricing Translation Variables
     $pricing_title = "Upgrade to Premium & Go Unlimited! 🚀💸";
@@ -85,6 +94,12 @@ function axgai_options_page() {
         $color_desc = "Färgen på din flytande chattbubbla, skicka-knappen samt användarens meddelanden.";
         $email_desc = "Den e-postadress som boten ber besökaren kontakta om den inte har svar på en fråga.";
         
+        $triggers_title = "Proaktiva Sälj-triggers";
+        $trigger_inactivity_lbl = "Inaktivitetstrigger (45s) - Öppnar chatten automatiskt efter 45 sekunders inaktivitet.";
+        $trigger_scroll_lbl = "Djupt scrollande (>75%) - Öppnar chatten automatiskt när kunden har läst förbi 75% av sidan.";
+        $trigger_exit_lbl = "Avsikt att lämna (Exit-Intent) - Räddar kunden med ett 10% rabatt-erbjudande när de försöker lämna sidan.";
+        $triggers_desc = "Aktivera eller inaktivera individuella sälj-triggers. Avstängda som standard.";
+
         $pricing_title = "Uppgradera till Premium & ta bort alla begränsningar! 🚀💸";
         $pricing_desc = "Din 30-dagars testperiod är aktiv med en gräns på 50 förfrågningar/dygn. Välj ett av våra premium-paket nedan för att låsa upp obegränsade meddelanden, skräddarsydd PDF-träning och dedikerad personlig support!";
         $bronze_title = "Brons (Bas)";
@@ -107,6 +122,12 @@ function axgai_options_page() {
         $color_desc = "Die Farbe Ihrer schwebenden Chatblase, der Senden-Schaltfläche und der Benutzernachrichten.";
         $email_desc = "Die E-Mail-Adresse, die Ihr Chatbot Besucher bitten wird zu kontaktieren, wenn er die Antwort auf eine Frage weiß.";
         
+        $triggers_title = "Proaktive Verkaufs-Trigger";
+        $trigger_inactivity_lbl = "Inaktivitäts-Trigger (45s) - Öffnet den Chat nach 45 Sekunden Inaktivität des Besuchers.";
+        $trigger_scroll_lbl = "Deep Scroll Trigger (>75%) - Öffnet den Chat, wenn der Besucher mehr als 75% der Seite scrollt.";
+        $trigger_exit_lbl = "Exit-Intent Trigger - Öffnet den Chat mit einem 10% Rabattangebot, wenn der Besucher die Seite verlässt.";
+        $triggers_desc = "Aktivieren oder deaktivieren Sie einzelne Verkaufs-Trigger. Standardmäßig deaktiviert.";
+
         $pricing_title = "Upgrade auf Premium & Unbegrenzt nutzen! 🚀💸";
         $pricing_desc = "Ihr kostenloser 30-Tage-Testzeitraum ist aktiv (Limit: 50 Anfragen/Tag). Wählen Sie eines unserer Premium-Pakete, um unbegrenzte Nachrichten, PDF-Training und Support freizuschalten!";
         $bronze_title = "Bronze (Basis)";
@@ -209,6 +230,25 @@ function axgai_options_page() {
                             <td>
                                 <input type="color" name="axgai_color_theme" value="<?php echo esc_attr( get_option('axgai_color_theme', '#007bff') ); ?>" />
                                 <p class="description" style="font-size: 11px;"><?php echo esc_html( $color_desc ); ?></p>
+                            </td>
+                        </tr>
+
+                        <tr valign="top">
+                            <th scope="row" style="width: 150px; font-weight: bold;"><?php echo esc_html( $triggers_title ); ?></th>
+                            <td>
+                                <label style="display: block; margin-bottom: 10px; font-size: 13px;">
+                                    <input type="checkbox" name="axgai_trigger_inactivity" value="1" <?php checked( 1, get_option('axgai_trigger_inactivity', 0) ); ?> style="margin-right: 8px;" />
+                                    <?php echo esc_html( $trigger_inactivity_lbl ); ?>
+                                </label>
+                                <label style="display: block; margin-bottom: 10px; font-size: 13px;">
+                                    <input type="checkbox" name="axgai_trigger_scroll" value="1" <?php checked( 1, get_option('axgai_trigger_scroll', 0) ); ?> style="margin-right: 8px;" />
+                                    <?php echo esc_html( $trigger_scroll_lbl ); ?>
+                                </label>
+                                <label style="display: block; margin-bottom: 10px; font-size: 13px;">
+                                    <input type="checkbox" name="axgai_trigger_exit" value="1" <?php checked( 1, get_option('axgai_trigger_exit', 0) ); ?> style="margin-right: 8px;" />
+                                    <?php echo esc_html( $trigger_exit_lbl ); ?>
+                                </label>
+                                <p class="description" style="font-size: 11px; margin-top: 10px;"><?php echo esc_html( $triggers_desc ); ?></p>
                             </td>
                         </tr>
                     </table>
@@ -314,9 +354,9 @@ function axgai_enqueue_assets() {
         return; // Only load scripts if Agent ID is configured
     }
 
-    // Version bumped to '6.7.7' to force browser cash refreshing instantly
-    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.7.7' );
-    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.7.7', true );
+    // Version bumped to '6.7.8' to force browser cash refreshing instantly
+    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.7.8' );
+    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.7.8', true );
 
     // Safely serialize and pass local settings from PHP database directly to javascript
     wp_localize_script( 'axgai-script', 'axgai_settings', array(
@@ -325,7 +365,10 @@ function axgai_enqueue_assets() {
         'chat_title'    => esc_js( get_option('axgai_chat_title', 'AI Assistant') ),
         'color_theme'   => esc_js( get_option('axgai_color_theme', '#007bff') ),
         'slug'          => esc_js( get_option('axgai_slug', '') ),
-        'contact_email' => esc_js( get_option('axgai_contact_email', 'hej@axelsson.graphics') ) // Pass dynamic contact email!
+        'contact_email' => esc_js( get_option('axgai_contact_email', 'hej@axelsson.graphics') ), // Pass dynamic contact email!
+        'trigger_inactivity' => (int) get_option('axgai_trigger_inactivity', 0),
+        'trigger_scroll'     => (int) get_option('axgai_trigger_scroll', 0),
+        'trigger_exit'       => (int) get_option('axgai_trigger_exit', 0)
     ));
 }
 

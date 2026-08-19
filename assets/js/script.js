@@ -129,3 +129,91 @@ async function axSendProxyMessage() {
         axAppend('Anslutningsfel.', 'bot');
     }
 }
+
+// --- Section: Proactive Sales Triggers ---
+function axTriggerProactive(message) {
+    const box = document.getElementById('ax-chat-box');
+    if (!box) return;
+    
+    // Check if chat is already open to avoid interrupting
+    if (box.style.display === 'flex') return;
+
+    // Check if logs already have user messages to avoid interrupting
+    const logs = document.getElementById('ax-chat-logs');
+    if (logs && logs.children.length > 1) return; // Standard has 1 default greeting msg
+
+    // Open chat box
+    box.style.display = 'flex';
+    const input = document.getElementById('ax-chat-input');
+    if (input) input.focus();
+
+    // Append the proactive greeting
+    axAppend(message, 'bot');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Check and initialize Proactive Sales Triggers
+    const lang = axgai_settings.language || 'en';
+
+    // A. Inactivity Trigger (45 seconds)
+    if (axgai_settings.trigger_inactivity === 1) {
+        let inactivityTimer;
+        let inactivity_greeting = "Hello! Do you need help finding anything today? Feel free to ask!";
+        if (lang === 'sv') {
+            inactivity_greeting = "Hej! Behöver du hjälp med att hitta något idag? Fråga mig gärna!";
+        } else if (lang === 'de') {
+            inactivity_greeting = "Hallo! Brauchen Sie Hilfe beim Finden von etwas heute? Fragen Sie mich gerne!";
+        }
+
+        const resetInactivityTimer = () => {
+            clearTimeout(inactivityTimer);
+            inactivityTimer = setTimeout(() => {
+                axTriggerProactive(inactivity_greeting);
+            }, 45000); // 45 seconds
+        };
+
+        // Reset on any user activity
+        window.addEventListener('mousemove', resetInactivityTimer);
+        window.addEventListener('keypress', resetInactivityTimer);
+        window.addEventListener('scroll', resetInactivityTimer);
+        window.addEventListener('click', resetInactivityTimer);
+        resetInactivityTimer(); // Start the timer
+    }
+
+    // B. Deep Scroll Trigger (>75%)
+    if (axgai_settings.trigger_scroll === 1) {
+        let scroll_greeting = "It looks like you're reading up! Let me know if you have any questions about our products, shipping, or returns.";
+        if (lang === 'sv') {
+            scroll_greeting = "Det ser ut som att du läser på! Säg till om du har några funderingar kring våra produkter, frakt eller villkor.";
+        } else if (lang === 'de') {
+            scroll_greeting = "Es sieht so aus, als ob Sie aufmerksam lesen! Lassen Sie mich wissen, wenn Sie Fragen zu unseren Produkten, dem Versand oder den Rücksendungen haben.";
+        }
+
+        const handleScrollTrigger = () => {
+            const scrollPercent = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
+            if (scrollPercent > 0.75) {
+                axTriggerProactive(scroll_greeting);
+                window.removeEventListener('scroll', handleScrollTrigger); // Trigger once per load
+            }
+        };
+        window.addEventListener('scroll', handleScrollTrigger);
+    }
+
+    // C. Exit Intent Trigger
+    if (axgai_settings.trigger_exit === 1) {
+        let exit_greeting = "Wait! Did you know you can get 10% off your first order? Ask me for a discount code and I'll hook you up!";
+        if (lang === 'sv') {
+            exit_greeting = "Vänta lite! Visste du att du kan få 10% rabatt på din beställning? Fråga mig om en rabattkod så fixar jag det!";
+        } else if (lang === 'de') {
+            exit_greeting = "Warten Sie mal! Wussten Sie, dass Sie 10% Rabatt auf Ihre Bestellung erhalten können? Fragen Sie mich nach einem Rabattcode!";
+        }
+
+        const handleExitIntent = (e) => {
+            if (e.clientY < 10) { // Mouse leaves at the top boundary
+                axTriggerProactive(exit_greeting);
+                document.removeEventListener('mouseleave', handleExitIntent); // Trigger once per load
+            }
+        };
+        document.addEventListener('mouseleave', handleExitIntent);
+    }
+});
