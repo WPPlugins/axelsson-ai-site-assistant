@@ -3,7 +3,7 @@ Contributors: mathiasax
 Tags: chatbot, ai assistant, chat bubble, customer support, dialogflow
 Requires at least: 5.0
 Tested up to: 7.0.3
-Stable tag: 6.7.7
+Stable tag: 6.7.8
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -53,6 +53,11 @@ No! You can generate a free 30-day trial bot directly on axelsson.graphics, rece
 Yes. All communication is routed securely via an authenticated proxy, protecting your site and your users.
 
 == Changelog ==
+
+= 6.7.8 =
+*   Feature: Integrated Proactive Sales Triggers (Inactivity, Scroll Depth, and Exit Intent) with fully localized Swedish, English, and German greetings.
+*   Feature: Added customizable triggers configuration checkboxes inside the WordPress Admin Settings form.
+*   Enhancement: Aligned plugin and asset versions to 6.7.8 for instant cache-busting.
 
 = 6.7.7 =
 *   Update: Fully tested and verified compatible with WordPress 7.0.3.
