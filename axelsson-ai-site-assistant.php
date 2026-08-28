@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AxG AI Site Assistant
  * Description: The elegant, floating AI Chatbot bubble for your website, securely connected to Axelsson Graphics AI service. [axgai_chat]
- * Version: 6.7.9
+ * Version: 6.7.15
  * Author: Axelsson Graphics
  * Author URI: https://axelsson.graphics
  * License: GPLv2 or later
@@ -16,6 +16,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 // --- Step 1: Register Settings & Admin Menu ---
 add_action( 'admin_menu', 'axgai_add_admin_menu' );
 add_action( 'admin_init', 'axgai_settings_init' );
+add_action( 'admin_enqueue_scripts', 'axgai_admin_enqueue_scripts' );
+
+function axgai_admin_enqueue_scripts( $hook ) {
+    if ( $hook !== 'settings_page_axelsson-ai-site-assistant' ) {
+        return;
+    }
+    wp_enqueue_media();
+}
 
 function axgai_add_admin_menu() {
     add_options_page(
@@ -35,9 +43,16 @@ function axgai_settings_init() {
     register_setting( 'axgai_settings_group', 'axgai_color_theme', array( 'sanitize_callback' => 'sanitize_hex_color' ) );
     register_setting( 'axgai_settings_group', 'axgai_slug', array( 'sanitize_callback' => 'sanitize_text_field' ) );
     register_setting( 'axgai_settings_group', 'axgai_contact_email', array( 'sanitize_callback' => 'sanitize_email' ) ); // Added dynamic custom contact email!
+    register_setting( 'axgai_settings_group', 'axgai_avatar_url', array( 'sanitize_callback' => 'esc_url_raw' ) ); // Customizable chatbot avatar!
+    register_setting( 'axgai_settings_group', 'axgai_header_image_url', array( 'sanitize_callback' => 'esc_url_raw' ) ); // Customizable chatbot header background!
     register_setting( 'axgai_settings_group', 'axgai_trigger_inactivity', array( 'type' => 'boolean', 'sanitize_callback' => 'absint' ) );
     register_setting( 'axgai_settings_group', 'axgai_trigger_scroll', array( 'type' => 'boolean', 'sanitize_callback' => 'absint' ) );
     register_setting( 'axgai_settings_group', 'axgai_trigger_exit', array( 'type' => 'boolean', 'sanitize_callback' => 'absint' ) );
+    register_setting( 'axgai_settings_group', 'axgai_quick_question_1', array( 'sanitize_callback' => 'sanitize_text_field' ) );
+    register_setting( 'axgai_settings_group', 'axgai_quick_question_2', array( 'sanitize_callback' => 'sanitize_text_field' ) );
+    register_setting( 'axgai_settings_group', 'axgai_quick_question_3', array( 'sanitize_callback' => 'sanitize_text_field' ) );
+    register_setting( 'axgai_settings_group', 'axgai_contact_info', array( 'sanitize_callback' => 'sanitize_textarea_field' ) );
+    register_setting( 'axgai_settings_group', 'axgai_opening_hours', array( 'sanitize_callback' => 'sanitize_textarea_field' ) );
 }
 
 function axgai_options_page() {
@@ -55,8 +70,28 @@ function axgai_options_page() {
     $slug_desc = "Your customized client slug to retrieve your website text directly.";
     $lang_desc = "The primary language your chatbot speaks and understands.";
     $title_desc = "The header title shown at the top of the open chat window.";
+    $avatar_lbl = "Avatar Icon URL";
+    $avatar_desc = "Optional URL for a custom transparent chatbot avatar icon (recommended size 40x40px PNG or SVG).";
+    $header_image_lbl = "Header Background Image URL";
+    $header_image_desc = "Optional URL for a custom background image in the chat window header (recommended banner/pattern size e.g. 370x60px).";
+    $choose_image_btn = "Choose Image";
     $color_desc = "The color of your floating chat bubble, send button, and user messages.";
     $email_desc = "The email address your chatbot will ask visitors to contact if it does not know the answer to a question.";
+    
+    // Common Questions, Contact Info, Opening Hours Variables (English)
+    $quick_questions_lbl = "Common Questions (Top Buttons)";
+    $quick_questions_desc = "Configure up to three common questions. They will appear as quick-click buttons at the top of the chat logs to guide your visitors.";
+    $quick_q_placeholder1 = "e.g., What are your shipping times?";
+    $quick_q_placeholder2 = "e.g., Do you offer a warranty?";
+    $quick_q_placeholder3 = "e.g., How can I track my order?";
+    
+    $contact_info_lbl = "Contact Information";
+    $contact_info_desc = "Add contact details (phone number, address, etc.). This will be fed directly to the AI and shown if visitors ask for contact info.";
+    $contact_info_placeholder = "e.g., Phone: +46 8 123 45 67\nAddress: Sveavägen 12, Stockholm";
+    
+    $opening_hours_lbl = "Opening Hours";
+    $opening_hours_desc = "Enter your shop's opening hours. The AI will use this to answer questions about when you are open.";
+    $opening_hours_placeholder = "e.g., Weekdays: 10:00 - 18:00\nSaturdays: 11:00 - 15:00\nSundays: Closed";
     
     $triggers_title = "Proactive Sales Triggers";
     $trigger_inactivity_lbl = "Inactivity Trigger (45s) - Opens the chat after 45 seconds of idle time.";
@@ -91,8 +126,28 @@ function axgai_options_page() {
         $slug_desc = "Ditt anpassade slug-namn för att hämta din hemsides-text direkt.";
         $lang_desc = "Språket som din chattbot pratar och förstår.";
         $title_desc = "Rubriken som visas längst upp i det öppna chattfönstret.";
+        $avatar_lbl = "Avatar-bild URL";
+        $avatar_desc = "Valfri URL för en anpassad transparent profilbild för chattboten (rekommenderad storlek 40x40px PNG eller SVG).";
+        $header_image_lbl = "Header-bakgrundsbild URL";
+        $header_image_desc = "Valfri URL för en anpassad bakgrundsbild i chatfönstrets header (rekommenderas t.ex. en logotyp eller en snygg mönsterbild, t.ex. 370x60px).";
+        $choose_image_btn = "Välj bild";
         $color_desc = "Färgen på din flytande chattbubbla, skicka-knappen samt användarens meddelanden.";
         $email_desc = "Den e-postadress som boten ber besökaren kontakta om den inte har svar på en fråga.";
+        
+        // Common Questions, Contact Info, Opening Hours Variables (Swedish)
+        $quick_questions_lbl = "Vanliga frågor (Snabbknappar)";
+        $quick_questions_desc = "Fyll i upp till tre vanliga frågor. De kommer att visas som klickbara snabbknappar längst upp i chatten för att hjälpa dina besökare.";
+        $quick_q_placeholder1 = "t.ex. Vad har ni för leveranstider?";
+        $quick_q_placeholder2 = "t.ex. Erbjuder ni garanti?";
+        $quick_q_placeholder3 = "t.ex. Hur spårar jag min order?";
+        
+        $contact_info_lbl = "Kontaktuppgifter";
+        $contact_info_desc = "Ange dina kontaktuppgifter (telefonnummer, adress, osv.). Dessa matas direkt till AI-modellen och visas när kunder frågar efter kontaktuppgifter.";
+        $contact_info_placeholder = "t.ex. Tel: 08-123 45 67\nAdress: Sveavägen 12, Stockholm";
+        
+        $opening_hours_lbl = "Öppettider";
+        $opening_hours_desc = "Ange dina öppettider. AI-modellen använder detta för att svara på frågor om när butiken har öppet.";
+        $opening_hours_placeholder = "t.ex. Vardagar: 10:00 - 18:00\nLördagar: 11:00 - 15:00\nSöndagar: Stängt";
         
         $triggers_title = "Proaktiva Sälj-triggers";
         $trigger_inactivity_lbl = "Inaktivitetstrigger (45s) - Öppnar chatten automatiskt efter 45 sekunders inaktivitet.";
@@ -119,8 +174,28 @@ function axgai_options_page() {
         $slug_desc = "Ihr benutzerdefinierter Client-Slug, um Ihren Website-Text direkt abzurufen.";
         $lang_desc = "Die Primärsprache, die Ihr Chatbot spricht und versteht.";
         $title_desc = "Der Header-Titel, der oben im geöffneten Chat-Fenster angezeigt wird.";
+        $avatar_lbl = "Avatar-Bild URL";
+        $avatar_desc = "Optionale URL für ein benutzerdefiniertes transparentes Chatbot-Avatar-Symbol (empfohlene Größe 40x40px PNG oder SVG).";
+        $header_image_lbl = "Header-Hintergrundbild URL";
+        $header_image_desc = "Optionale URL für ein benutzerdefiniertes Hintergrundbild in der Header-Zeile des Chat-Fensters (empfohlene Größe z.B. 370x60px Banner oder Muster).";
+        $choose_image_btn = "Bild auswählen";
         $color_desc = "Die Farbe Ihrer schwebenden Chatblase, der Senden-Schaltfläche und der Benutzernachrichten.";
         $email_desc = "Die E-Mail-Adresse, die Ihr Chatbot Besucher bitten wird zu kontaktieren, wenn er die Antwort auf eine Frage weiß.";
+        
+        // Common Questions, Contact Info, Opening Hours Variables (German)
+        $quick_questions_lbl = "Häufige Fragen (Schnellschaltflächen)";
+        $quick_questions_desc = "Geben Sie bis zu drei häufige Fragen ein. Diese werden als klickbare Schaltflächen oben im Chat angezeigt, um Besucher zu leiten.";
+        $quick_q_placeholder1 = "z.B. Wie hoch sind die Lieferzeiten?";
+        $quick_q_placeholder2 = "z.B. Bieten Sie eine Garantie an?";
+        $quick_q_placeholder3 = "z.B. Wie kann ich meine Bestellung verfolgen?";
+        
+        $contact_info_lbl = "Kontaktinformationen";
+        $contact_info_desc = "Fügen Sie Kontaktdetails hinzu (Telefonnummer, Adresse usw.). Diese werden direkt an das KI-Modell übermittelt.";
+        $contact_info_placeholder = "z.B. Tel: +49 30 123456\nAdresse: Friedrichstraße 10, Berlin";
+        
+        $opening_hours_lbl = "Öffnungszeiten";
+        $opening_hours_desc = "Geben Sie die Öffnungszeiten Ihres Shops ein. Die KI verwendet diese, um Fragen zur Öffnung zu beantworten.";
+        $opening_hours_placeholder = "z.B. Werktags: 10:00 - 18:00 Uhr\nSamstags: 11:00 - 15:00 Uhr\nSonntags: Geschlossen";
         
         $triggers_title = "Proaktive Verkaufs-Trigger";
         $trigger_inactivity_lbl = "Inaktivitäts-Trigger (45s) - Öffnet den Chat nach 45 Sekunden Inaktivität des Besuchers.";
@@ -206,6 +281,34 @@ function axgai_options_page() {
                         </tr>
                         
                         <tr valign="top">
+                            <th scope="row" style="width: 150px; font-weight: bold;"><?php echo esc_html( $quick_questions_lbl ); ?></th>
+                            <td>
+                                <div style="display: flex; flex-direction: column; gap: 8px; max-width: 450px;">
+                                    <input type="text" name="axgai_quick_question_1" value="<?php echo esc_attr( get_option('axgai_quick_question_1', '') ); ?>" placeholder="<?php echo esc_attr( $quick_q_placeholder1 ); ?>" style="width: 100%;" />
+                                    <input type="text" name="axgai_quick_question_2" value="<?php echo esc_attr( get_option('axgai_quick_question_2', '') ); ?>" placeholder="<?php echo esc_attr( $quick_q_placeholder2 ); ?>" style="width: 100%;" />
+                                    <input type="text" name="axgai_quick_question_3" value="<?php echo esc_attr( get_option('axgai_quick_question_3', '') ); ?>" placeholder="<?php echo esc_attr( $quick_q_placeholder3 ); ?>" style="width: 100%;" />
+                                </div>
+                                <p class="description" style="font-size: 11px; margin-top: 5px;"><?php echo esc_html( $quick_questions_desc ); ?></p>
+                            </td>
+                        </tr>
+
+                        <tr valign="top">
+                            <th scope="row" style="width: 150px; font-weight: bold;"><?php echo esc_html( $contact_info_lbl ); ?></th>
+                            <td>
+                                <textarea name="axgai_contact_info" rows="3" style="width: 100%; max-width: 450px; font-family: monospace;" placeholder="<?php echo esc_attr( $contact_info_placeholder ); ?>"><?php echo esc_textarea( get_option('axgai_contact_info', '') ); ?></textarea>
+                                <p class="description" style="font-size: 11px;"><?php echo esc_html( $contact_info_desc ); ?></p>
+                            </td>
+                        </tr>
+
+                        <tr valign="top">
+                            <th scope="row" style="width: 150px; font-weight: bold;"><?php echo esc_html( $opening_hours_lbl ); ?></th>
+                            <td>
+                                <textarea name="axgai_opening_hours" rows="3" style="width: 100%; max-width: 450px; font-family: monospace;" placeholder="<?php echo esc_attr( $opening_hours_placeholder ); ?>"><?php echo esc_textarea( get_option('axgai_opening_hours', '') ); ?></textarea>
+                                <p class="description" style="font-size: 11px;"><?php echo esc_html( $opening_hours_desc ); ?></p>
+                            </td>
+                        </tr>
+                        
+                        <tr valign="top">
                             <th scope="row" style="width: 150px; font-weight: bold;">Language</th>
                             <td>
                                 <select name="axgai_language" style="width: 100%; max-width: 150px;">
@@ -222,6 +325,28 @@ function axgai_options_page() {
                             <td>
                                 <input type="text" name="axgai_chat_title" value="<?php echo esc_attr( get_option('axgai_chat_title', 'AI Assistant') ); ?>" class="regular-text" style="width: 100%; max-width: 450px;" />
                                 <p class="description" style="font-size: 11px;"><?php echo esc_html( $title_desc ); ?></p>
+                            </td>
+                        </tr>
+                        
+                        <tr valign="top">
+                            <th scope="row" style="width: 150px; font-weight: bold;"><?php echo esc_html( $avatar_lbl ); ?></th>
+                            <td>
+                                <div style="display: flex; gap: 8px; align-items: center; max-width: 580px; margin-bottom: 5px;">
+                                    <input type="text" name="axgai_avatar_url" id="axgai_avatar_url" value="<?php echo esc_url( get_option('axgai_avatar_url') ); ?>" class="regular-text" style="flex: 1;" placeholder="e.g. https://domain.com/avatar.png" />
+                                    <button type="button" class="button axgai-media-upload-button" data-target="axgai_avatar_url" style="white-space: nowrap;"><?php echo esc_html( $choose_image_btn ); ?></button>
+                                </div>
+                                <p class="description" style="font-size: 11px;"><?php echo esc_html( $avatar_desc ); ?></p>
+                            </td>
+                        </tr>
+                        
+                        <tr valign="top">
+                            <th scope="row" style="width: 150px; font-weight: bold;"><?php echo esc_html( $header_image_lbl ); ?></th>
+                            <td>
+                                <div style="display: flex; gap: 8px; align-items: center; max-width: 580px; margin-bottom: 5px;">
+                                    <input type="text" name="axgai_header_image_url" id="axgai_header_image_url" value="<?php echo esc_url( get_option('axgai_header_image_url') ); ?>" class="regular-text" style="flex: 1;" placeholder="e.g. https://domain.com/header-bg.png" />
+                                    <button type="button" class="button axgai-media-upload-button" data-target="axgai_header_image_url" style="white-space: nowrap;"><?php echo esc_html( $choose_image_btn ); ?></button>
+                                </div>
+                                <p class="description" style="font-size: 11px;"><?php echo esc_html( $header_image_desc ); ?></p>
                             </td>
                         </tr>
                         
@@ -342,6 +467,33 @@ function axgai_options_page() {
             
         </div>
     </div>
+    
+    <!-- WordPress Media Library Frame Uploader Script -->
+    <script>
+    jQuery(document).ready(function($){
+        $('.axgai-media-upload-button').click(function(e) {
+            e.preventDefault();
+            var button = $(this);
+            var target_id = button.data('target');
+            var input_field = $('#' + target_id);
+            
+            var file_frame = wp.media.frames.file_frame = wp.media({
+                title: 'Select or Upload Image',
+                button: {
+                    text: 'Use this image'
+                },
+                multiple: false
+            });
+            
+            file_frame.on('select', function() {
+                var attachment = file_frame.state().get('selection').first().toJSON();
+                input_field.val(attachment.url);
+            });
+            
+            file_frame.open();
+        });
+    });
+    </script>
     <?php
 }
 
@@ -354,9 +506,9 @@ function axgai_enqueue_assets() {
         return; // Only load scripts if Agent ID is configured
     }
 
-    // Version bumped to '6.7.9' to force browser cash refreshing instantly
-    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.7.9' );
-    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.7.9', true );
+    // Version bumped to '6.7.15' to force browser cache refreshing instantly
+    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.7.15' );
+    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.7.15', true );
 
     // Safely serialize and pass local settings from PHP database directly to javascript
     wp_localize_script( 'axgai-script', 'axgai_settings', array(
@@ -366,6 +518,8 @@ function axgai_enqueue_assets() {
         'color_theme'   => esc_js( get_option('axgai_color_theme', '#007bff') ),
         'slug'          => esc_js( get_option('axgai_slug', '') ),
         'contact_email' => esc_js( get_option('axgai_contact_email', 'hej@axelsson.graphics') ), // Pass dynamic contact email!
+        'contact_info'  => esc_js( get_option('axgai_contact_info', '') ), // Pass custom contact info!
+        'opening_hours' => esc_js( get_option('axgai_opening_hours', '') ), // Pass opening hours!
         'trigger_inactivity' => (int) get_option('axgai_trigger_inactivity', 0),
         'trigger_scroll'     => (int) get_option('axgai_trigger_scroll', 0),
         'trigger_exit'       => (int) get_option('axgai_trigger_exit', 0)
@@ -385,12 +539,19 @@ function axgai_inject_chat_widget() {
     $chat_title = esc_html( get_option('axgai_chat_title', 'AI Assistant') );
     $color_theme = esc_attr( get_option('axgai_color_theme', '#007bff') );
     $language = esc_attr( get_option('axgai_language', 'en') ); // Default to 'en'
+    $avatar_url = esc_url( get_option('axgai_avatar_url', '') );
+    $header_image_url = esc_url( get_option('axgai_header_image_url', '') );
     
     $greetings = "Hello! How can I help you today?";
     if ($language === 'sv') {
         $greetings = "Hej! Hur kan jag hjälpa dig idag?";
     } else if ($language === 'de') {
         $greetings = "Hallo! Wie kann ich Ihnen heute helfen?";
+    }
+    
+    $header_style = "background-color: " . esc_attr( $color_theme ) . ";";
+    if ( ! empty( $header_image_url ) ) {
+        $header_style .= " background-image: url(" . esc_url( $header_image_url ) . "); background-size: cover; background-position: center;";
     }
     ?>
     <div id="ax-chat-wrapper">
@@ -400,12 +561,35 @@ function axgai_inject_chat_widget() {
             </svg>
         </div>
         <div id="ax-chat-box">
-            <div id="ax-chat-head" style="background-color: <?php echo esc_attr( $color_theme ); ?>;">
-                <span><?php echo esc_html( $chat_title ); ?></span>
+            <div id="ax-chat-head" style="<?php echo esc_attr( $header_style ); ?>">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <?php if ( ! empty( $avatar_url ) ) : ?>
+                        <img src="<?php echo esc_url( $avatar_url ); ?>" id="ax-chat-avatar" style="width: 28px; height: 28px; border-radius: 50%; object-fit: contain; background: transparent; display: block;" />
+                    <?php endif; ?>
+                    <span><?php echo esc_html( $chat_title ); ?></span>
+                </div>
                 <span id="ax-chat-close" onclick="axToggleChat()">&times;</span>
             </div>
             <div id="ax-chat-logs">
                 <div class="ax-msg ax-bot"><?php echo esc_html( $greetings ); ?></div>
+                <?php
+                $q1 = get_option('axgai_quick_question_1');
+                $q2 = get_option('axgai_quick_question_2');
+                $q3 = get_option('axgai_quick_question_3');
+                if ( ! empty( $q1 ) || ! empty( $q2 ) || ! empty( $q3 ) ) :
+                ?>
+                <div class="ax-quick-questions-container" style="display: flex; flex-direction: column; gap: 8px; margin: 10px 12px; align-items: flex-start;">
+                    <?php if ( ! empty( $q1 ) ) : ?>
+                        <button class="ax-quick-question-btn" onclick="axSendQuickQuestion(this)" style="background: rgba(255, 255, 255, 0.9); border: 1px solid <?php echo esc_attr( $color_theme ); ?>44; border-radius: 16px; padding: 6px 12px; font-size: 11px; color: #334155; cursor: pointer; text-align: left; transition: background 0.2s, border-color 0.2s; max-width: 90%; box-shadow: 0 1px 3px rgba(0,0,0,0.05); font-weight: 500;"><?php echo esc_html( $q1 ); ?></button>
+                    <?php endif; ?>
+                    <?php if ( ! empty( $q2 ) ) : ?>
+                        <button class="ax-quick-question-btn" onclick="axSendQuickQuestion(this)" style="background: rgba(255, 255, 255, 0.9); border: 1px solid <?php echo esc_attr( $color_theme ); ?>44; border-radius: 16px; padding: 6px 12px; font-size: 11px; color: #334155; cursor: pointer; text-align: left; transition: background 0.2s, border-color 0.2s; max-width: 90%; box-shadow: 0 1px 3px rgba(0,0,0,0.05); font-weight: 500;"><?php echo esc_html( $q2 ); ?></button>
+                    <?php endif; ?>
+                    <?php if ( ! empty( $q3 ) ) : ?>
+                        <button class="ax-quick-question-btn" onclick="axSendQuickQuestion(this)" style="background: rgba(255, 255, 255, 0.9); border: 1px solid <?php echo esc_attr( $color_theme ); ?>44; border-radius: 16px; padding: 6px 12px; font-size: 11px; color: #334155; cursor: pointer; text-align: left; transition: background 0.2s, border-color 0.2s; max-width: 90%; box-shadow: 0 1px 3px rgba(0,0,0,0.05); font-weight: 500;"><?php echo esc_html( $q3 ); ?></button>
+                    <?php endif; ?>
+                </div>
+                <?php endif; ?>
             </div>
             <div id="ax-chat-input-row">
                 <input type="text" id="ax-chat-input" placeholder="Skriv här..." onkeypress="if(event.key==='Enter') axSendProxyMessage()">

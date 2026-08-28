@@ -6,13 +6,58 @@
 
 let axSid = 'sess_' + Math.random().toString(36).substring(2, 10);
 
+function axAdjustViewport() {
+    const box = document.getElementById('ax-chat-box');
+    if (box && box.style.display === 'flex' && window.innerWidth <= 480) {
+        const vv = window.visualViewport;
+        box.style.height = vv.height + 'px';
+        box.style.top = vv.offsetTop + 'px';
+        
+        const logs = document.getElementById('ax-chat-logs');
+        if (logs) {
+            logs.scrollTop = logs.scrollHeight;
+        }
+    }
+}
+
 function axToggleChat() {
     const box = document.getElementById('ax-chat-box');
-    box.style.display = box.style.display === 'none' ? 'flex' : 'none';
+    const wrapper = document.getElementById('ax-chat-wrapper');
+    const isOpening = box.style.display === 'none' || box.style.display === '';
     
-    // Focus input on open
-    if (box.style.display === 'flex') {
-        document.getElementById('ax-chat-input').focus();
+    if (isOpening) {
+        box.style.display = 'flex';
+        if (window.innerWidth <= 480) {
+            document.body.classList.add('ax-no-scroll');
+            if (wrapper) wrapper.classList.add('ax-active');
+            setTimeout(() => {
+                const input = document.getElementById('ax-chat-input');
+                if (input) input.focus();
+                if (window.visualViewport) {
+                    axAdjustViewport();
+                }
+            }, 100);
+        } else {
+            const input = document.getElementById('ax-chat-input');
+            if (input) input.focus();
+        }
+    } else {
+        box.style.display = 'none';
+        if (window.innerWidth <= 480) {
+            document.body.classList.remove('ax-no-scroll');
+            if (wrapper) wrapper.classList.remove('ax-active');
+            box.style.height = '';
+            box.style.top = '';
+        }
+    }
+}
+
+function axSendQuickQuestion(btn) {
+    const questionText = btn.textContent || btn.innerText;
+    const input = document.getElementById('ax-chat-input');
+    if (input) {
+        input.value = questionText;
+        axSendProxyMessage();
     }
 }
 
@@ -118,7 +163,9 @@ async function axSendProxyMessage() {
                 session_id: axSid,
                 language: axgai_settings.language,
                 slug: axgai_settings.slug,
-                contact_email: axgai_settings.contact_email // Safely pass custom contact email live!
+                contact_email: axgai_settings.contact_email, // Safely pass custom contact email live!
+                contact_info: axgai_settings.contact_info, // Dynamically pass contact info!
+                opening_hours: axgai_settings.opening_hours // Dynamically pass opening hours!
             })
         });
         const data = await response.json();
@@ -133,6 +180,7 @@ async function axSendProxyMessage() {
 // --- Section: Proactive Sales Triggers ---
 function axTriggerProactive(message) {
     const box = document.getElementById('ax-chat-box');
+    const wrapper = document.getElementById('ax-chat-wrapper');
     if (!box) return;
     
     // Check if chat is already open to avoid interrupting
@@ -144,6 +192,13 @@ function axTriggerProactive(message) {
 
     // Open chat box
     box.style.display = 'flex';
+    if (window.innerWidth <= 480) {
+        document.body.classList.add('ax-no-scroll');
+        if (wrapper) wrapper.classList.add('ax-active');
+        if (window.visualViewport) {
+            axAdjustViewport();
+        }
+    }
     const input = document.getElementById('ax-chat-input');
     if (input) input.focus();
 
@@ -152,11 +207,17 @@ function axTriggerProactive(message) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Register Visual Viewport resize handlers for mobile virtual keyboards
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', axAdjustViewport);
+        window.visualViewport.addEventListener('scroll', axAdjustViewport);
+    }
+
     // Check and initialize Proactive Sales Triggers
     const lang = axgai_settings.language || 'en';
 
     // A. Inactivity Trigger (45 seconds)
-    if (axgai_settings.trigger_inactivity === 1) {
+    if (parseInt(axgai_settings.trigger_inactivity, 10) === 1) {
         let inactivityTimer;
         let inactivity_greeting = "Hello! Do you need help finding anything today? Feel free to ask!";
         if (lang === 'sv') {
@@ -181,7 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // B. Deep Scroll Trigger (>75%)
-    if (axgai_settings.trigger_scroll === 1) {
+    if (parseInt(axgai_settings.trigger_scroll, 10) === 1) {
         let scroll_greeting = "It looks like you're reading up! Let me know if you have any questions about our products, shipping, or returns.";
         if (lang === 'sv') {
             scroll_greeting = "Det ser ut som att du läser på! Säg till om du har några funderingar kring våra produkter, frakt eller villkor.";
@@ -200,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // C. Exit Intent Trigger
-    if (axgai_settings.trigger_exit === 1) {
+    if (parseInt(axgai_settings.trigger_exit, 10) === 1) {
         let exit_greeting = "Wait! Did you know you can get 10% off your first order? Ask me for a discount code and I'll hook you up!";
         if (lang === 'sv') {
             exit_greeting = "Vänta lite! Visste du att du kan få 10% rabatt på din beställning? Fråga mig om en rabattkod så fixar jag det!";

@@ -3,7 +3,7 @@ Contributors: mathiasax
 Tags: chatbot, ai assistant, chat bubble, customer support, dialogflow
 Requires at least: 5.0
 Tested up to: 7.0.3
-Stable tag: 6.7.8
+Stable tag: 6.7.15
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -53,6 +53,38 @@ No! You can generate a free 30-day trial bot directly on axelsson.graphics, rece
 Yes. All communication is routed securely via an authenticated proxy, protecting your site and your users.
 
 == Changelog ==
+
+= 6.7.15 =
+*   Feature: Added support for three suggested quick questions (Vanliga frågor) appearing as interactive click-to-ask buttons at the top of the chat widget.
+*   Feature: Added customizable Contact Information (Kontaktuppgifter) and Opening Hours (Öppettider) settings inside the admin dashboard, dynamically fed directly into the AI's knowledge base.
+*   Enhancement: Aligned plugin and asset versions to 6.7.15 for instant browser cache-busting.
+
+= 6.7.14 =
+*   Enhancement: Improved the visual aesthetics of the chat window by introducing premium semi-transparency and backdrop blur.
+*   Enhancement: Replaced the flat border shadow with a beautiful, deep premium box shadow to make the chat bubble blend in seamlessly on modern websites.
+*   Enhancement: Aligned plugin and asset versions to 6.7.14 for instant browser cache-busting.
+
+= 6.7.13 =
+*   Enhancement: Completely rebuilt the mobile layout to provide a stunning, native-like full-screen overlay experience on devices under 480px.
+*   Enhancement: Solved asymmetric side-alignment margins and iOS/Android viewport keyboard-clipping height bugs.
+*   Enhancement: Increased the close button tap target size with comfortable padding for seamless finger touch interaction.
+*   Enhancement: Aligned plugin and asset versions to 6.7.13 for instant cache-busting.
+
+= 6.7.12 =
+*   Feature: Integrated the native WordPress Media Library uploader directly into the admin options panel! Merchants can now click "Choose Image" next to both the Chatbot Avatar and Header Background Image fields to select or upload images securely and visually from their media library, rather than manually copying and pasting URLs.
+*   Enhancement: Aligned plugin and asset versions to 6.7.12 for instant cache-busting.
+
+= 6.7.11 =
+*   Feature: Added customizable header background image support! Merchants can now customize the header of the chat window with a custom banner/pattern URL, providing seamless and professional brand integration.
+*   Enhancement: Aligned plugin and asset versions to 6.7.11 for instant cache-busting.
+
+= 6.7.10 =
+*   Bug Fix: Parsed localized Proactive Sales Trigger settings to integers in frontend JS. This resolves type mismatch issues caused by wp_localize_script() natively serializing numeric options to strings, ensuring Inactivity, Scroll Depth, and Exit Intent triggers fire reliably on user interaction.
+*   Enhancement: Aligned plugin and asset versions to 6.7.10 for instant cache-busting.
+
+= 6.7.9 =
+*   Feature: Added customizable chatbot avatar icon support (Avatar Icon URL setting) allowing merchants to configure their own transparent logo/icon.
+*   Enhancement: Aligned plugin and asset versions to 6.7.9 for instant cache-busting.
 
 = 6.7.8 =
 *   Feature: Integrated Proactive Sales Triggers (Inactivity, Scroll Depth, and Exit Intent) with fully localized Swedish, English, and German greetings.
