@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AxG AI Site Assistant
  * Description: The elegant, floating AI Chatbot bubble for your website, securely connected to Axelsson Graphics AI service. [axgai_chat]
- * Version: 6.7.16
+ * Version: 6.7.17
  * Author: Axelsson Graphics
  * Author URI: https://axelsson.graphics
  * License: GPLv2 or later
@@ -461,6 +461,18 @@ function axgai_options_page() {
                     </div>
                     
                 </div>
+
+                <!-- Legal disclaimer below cards -->
+                <p style="text-align: center; font-size: 11px; color: #94a3b8; margin-top: 25px; margin-bottom: 0; line-height: 1.5; max-width: 700px; margin-left: auto; margin-right: auto;">
+                    <?php if ($language === 'sv') : ?>
+                        Genom att uppgradera godkänner du våra <a href="https://axelsson.graphics/terms" target="_blank" style="color: #38bdf8; text-decoration: underline;">Användarvillkor</a> och vår krocksäkra <a href="https://axelsson.graphics/terms" target="_blank" style="color: #38bdf8; text-decoration: underline;">Fair Use Policy</a>. Vi stänger aldrig av din bot automatiskt vid tillfälliga trafiktoppar.
+                    <?php elseif ($language === 'de') : ?>
+                        Mit dem Upgrade akzeptieren Sie unsere <a href="https://axelsson.graphics/terms" target="_blank" style="color: #38bdf8; text-decoration: underline;">Nutzungsbedingungen</a> und unsere <a href="https://axelsson.graphics/terms" target="_blank" style="color: #38bdf8; text-decoration: underline;">Fair Use Policy</a>. Wir schalten Ihren Bot bei vorübergehenden Datenverkehrsspitzen nicht automatisch ab.
+                    <?php else : ?>
+                        By upgrading, you agree to our <a href="https://axelsson.graphics/terms" target="_blank" style="color: #38bdf8; text-decoration: underline;">Terms of Use</a> and our crash-proof <a href="https://axelsson.graphics/terms" target="_blank" style="color: #38bdf8; text-decoration: underline;">Fair Use Policy</a>. We never automatically disable your bot during temporary traffic spikes.
+                    <?php endif; ?>
+                </p>
+
             </div>
             
         </div>
@@ -504,9 +516,9 @@ function axgai_enqueue_assets() {
         return; // Only load scripts if Agent ID is configured
     }
 
-    // Version bumped to '6.7.16' to force browser cache refreshing instantly
-    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.7.16' );
-    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.7.16', true );
+    // Version bumped to '6.7.17' to force browser cache refreshing instantly
+    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.7.17' );
+    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.7.17', true );
 
     // Safely serialize and pass local settings from PHP database directly to javascript
     wp_localize_script( 'axgai-script', 'axgai_settings', array(

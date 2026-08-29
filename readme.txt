@@ -3,7 +3,7 @@ Contributors: mathiasax
 Tags: chatbot, ai assistant, chat bubble, customer support, dialogflow
 Requires at least: 5.0
 Tested up to: 7.0.3
-Stable tag: 6.7.16
+Stable tag: 6.7.17
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -53,6 +53,10 @@ No! You can generate a free 30-day trial bot directly on axelsson.graphics, rece
 Yes. All communication is routed securely via an authenticated proxy, protecting your site and your users.
 
 == Changelog ==
+
+= 6.7.17 =
+*   Feature: Integrated a prominent, localized legal agreement and Fair Use Policy footer directly beneath the Stripe checkout pricing cards inside the admin panel.
+*   Enhancement: Aligned plugin and asset versions to 6.7.17 for instant browser cache-busting.
 
 = 6.7.16 =
 *   Bug Fix: Added dynamic, conditional logic to build Stripe payment tracking parameters. This prevents the checkout link from crashing on empty values (such as an unconfigured Client Slug or Email) and guarantees the Stripe checkout page loads perfectly in 100% of cases.
