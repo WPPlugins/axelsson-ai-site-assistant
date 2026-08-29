@@ -3,7 +3,7 @@ Contributors: mathiasax
 Tags: chatbot, ai assistant, chat bubble, customer support, dialogflow
 Requires at least: 5.0
 Tested up to: 7.0.3
-Stable tag: 6.7.17
+Stable tag: 6.7.18
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -53,6 +53,10 @@ No! You can generate a free 30-day trial bot directly on axelsson.graphics, rece
 Yes. All communication is routed securely via an authenticated proxy, protecting your site and your users.
 
 == Changelog ==
+
+= 6.7.18 =
+*   Feature: Integrated premium visual product branding badges (AxG_Bronz.png, AxG_Silver.png, AxG_Gold.png) inside each of the Stripe checkout pricing cards to create a highly professional, cohesive dashboard.
+*   Enhancement: Aligned plugin and asset versions to 6.7.18 for instant browser cache-busting.
 
 = 6.7.17 =
 *   Feature: Integrated a prominent, localized legal agreement and Fair Use Policy footer directly beneath the Stripe checkout pricing cards inside the admin panel.
