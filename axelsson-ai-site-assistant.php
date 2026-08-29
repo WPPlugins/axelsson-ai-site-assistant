@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AxG AI Site Assistant
  * Description: The elegant, floating AI Chatbot bubble for your website, securely connected to Axelsson Graphics AI service. [axgai_chat]
- * Version: 6.7.15
+ * Version: 6.7.16
  * Author: Axelsson Graphics
  * Author URI: https://axelsson.graphics
  * License: GPLv2 or later
@@ -219,20 +219,18 @@ function axgai_options_page() {
     $client_slug = get_option('axgai_slug', '');
     $client_email = get_option('axgai_contact_email', get_option('admin_email', ''));
 
-    $bronze_tracking_url = add_query_arg( array(
-        'client_reference_id' => esc_attr( $client_slug ),
-        'prefilled_email'     => esc_attr( $client_email )
-    ), $bronze_link );
+    // Conditionally build tracking arguments to prevent Stripe payment link crashes on empty values!
+    $stripe_args = array();
+    if ( ! empty( $client_slug ) ) {
+        $stripe_args['client_reference_id'] = $client_slug;
+    }
+    if ( ! empty( $client_email ) ) {
+        $stripe_args['prefilled_email'] = $client_email;
+    }
 
-    $silver_tracking_url = add_query_arg( array(
-        'client_reference_id' => esc_attr( $client_slug ),
-        'prefilled_email'     => esc_attr( $client_email )
-    ), $silver_link );
-
-    $gold_tracking_url = add_query_arg( array(
-        'client_reference_id' => esc_attr( $client_slug ),
-        'prefilled_email'     => esc_attr( $client_email )
-    ), $gold_link );
+    $bronze_tracking_url = ! empty( $stripe_args ) ? add_query_arg( $stripe_args, $bronze_link ) : $bronze_link;
+    $silver_tracking_url = ! empty( $stripe_args ) ? add_query_arg( $stripe_args, $silver_link ) : $silver_link;
+    $gold_tracking_url   = ! empty( $stripe_args ) ? add_query_arg( $stripe_args, $gold_link ) : $gold_link;
     ?>
     <div class="wrap" style="max-width: 1200px;">
         <h2><?php echo esc_html( $page_title ); ?></h2>
@@ -506,9 +504,9 @@ function axgai_enqueue_assets() {
         return; // Only load scripts if Agent ID is configured
     }
 
-    // Version bumped to '6.7.15' to force browser cache refreshing instantly
-    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.7.15' );
-    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.7.15', true );
+    // Version bumped to '6.7.16' to force browser cache refreshing instantly
+    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.7.16' );
+    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.7.16', true );
 
     // Safely serialize and pass local settings from PHP database directly to javascript
     wp_localize_script( 'axgai-script', 'axgai_settings', array(
