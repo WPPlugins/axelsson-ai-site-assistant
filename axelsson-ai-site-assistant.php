@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AxG AI Site Assistant
  * Description: The elegant, floating AI Chatbot bubble for your website, securely connected to Axelsson Graphics AI service. [axgai_chat]
- * Version: 6.7.19
+ * Version: 6.7.20
  * Author: Axelsson Graphics
  * Author URI: https://axelsson.graphics
  * License: GPLv2 or later
@@ -109,11 +109,11 @@ function axgai_options_page() {
     
     $silver_title = "Silver (Professional) ⭐";
     $silver_btn = "Upgrade to Silver";
-    $silver_link = "https://buy.stripe.com/dRm8wSdajfZs6nsedSfMA01"; // Your actual, live Stripe Silver link!
+    $silver_link = "https://buy.stripe.com/5kQ9AW0nx3cGeTY8TyfMA04"; // Your actual, live Stripe Silver link!
     
     $gold_title = "Gold (Enterprise)";
     $gold_btn = "Upgrade to Gold";
-    $gold_link = "https://buy.stripe.com/cNi28u8U3cNg3bg4DifMA02"; // Your exact, live Stripe Gold link!
+    $gold_link = "https://buy.stripe.com/8x2eVg7PZ14yeTYedSfMA05"; // Your exact, live Stripe Gold link!
 
     if ( $language === 'sv' ) {
         $onboarding_url = "https://axelsson.graphics/onboarding";
@@ -519,9 +519,9 @@ function axgai_enqueue_assets() {
         return; // Only load scripts if Agent ID is configured
     }
 
-    // Version bumped to '6.7.19' to force browser cache refreshing instantly
-    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.7.19' );
-    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.7.19', true );
+    // Version bumped to '6.7.20' to force browser cache refreshing instantly
+    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.7.20' );
+    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.7.20', true );
 
     // Safely serialize and pass local settings from PHP database directly to javascript
     wp_localize_script( 'axgai-script', 'axgai_settings', array(

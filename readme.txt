@@ -3,7 +3,7 @@ Contributors: mathiasax
 Tags: chatbot, ai assistant, chat bubble, customer support, dialogflow
 Requires at least: 5.0
 Tested up to: 7.0.3
-Stable tag: 6.7.19
+Stable tag: 6.7.20
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -53,6 +53,10 @@ No! You can generate a free 30-day trial bot directly on axelsson.graphics, rece
 Yes. All communication is routed securely via an authenticated proxy, protecting your site and your users.
 
 == Changelog ==
+
+= 6.7.20 =
+*   Enhancement: Integrated your live Stripe Silver and Gold checkout links ('https://buy.stripe.com/5kQ9AW0nx3cGeTY8TyfMA04' and 'https://buy.stripe.com/8x2eVg7PZ14yeTYedSfMA05') across both WordPress admin dashboards!
+*   Enhancement: Aligned plugin and asset versions to 6.7.20 for instant browser cache-busting.
 
 = 6.7.19 =
 *   Enhancement: Updated the Bronze / Starter package Stripe payment link to your live Checkout link 'https://buy.stripe.com/28EaF0fir3cGaDIfhWfMA03'.
