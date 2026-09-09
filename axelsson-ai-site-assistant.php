@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AxG AI Site Assistant
  * Description: The elegant, floating AI Chatbot bubble for your website, securely connected to Axelsson Graphics AI service. [axgai_chat]
- * Version: 6.7.21
+ * Version: 6.7.22
  * Author: Axelsson Graphics
  * Author URI: https://axelsson.graphics
  * License: GPLv2 or later
@@ -59,6 +59,24 @@ function axgai_options_page() {
     // International Standard: Default the plugin language selection to English ('en')
     $language = get_option('axgai_language', 'en');
     
+    // Determine currency: non-European stores / locales use USD ($), Europe uses EUR (€)
+    $wc_currency = function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : '';
+    $euro_locales = array( 'sv_SE', 'de_DE', 'de_AT', 'de_CH', 'en_GB', 'en_IE', 'fr_FR', 'es_ES', 'it_IT', 'nl_NL', 'da_DK', 'fi', 'nb_NO', 'nn_NO', 'pl_PL' );
+    $euro_currencies = array( 'EUR', 'GBP', 'SEK', 'NOK', 'DKK', 'PLN', 'CHF' );
+    $is_outside_europe = ( $wc_currency === 'USD' ) || ( ! in_array( $wc_currency, $euro_currencies, true ) && ! in_array( get_locale(), $euro_locales, true ) && $language === 'en' );
+
+    if ( $is_outside_europe ) {
+        $bronze_price_tag = "$10";
+        $silver_price_tag = "$24.90";
+        $gold_price_tag   = "$49";
+        $price_period     = "/ month";
+    } else {
+        $bronze_price_tag = "10 €";
+        $silver_price_tag = "24,90 €";
+        $gold_price_tag   = "49 €";
+        $price_period     = "/ month";
+    }
+
     // Default English Onboarding Link and Text (Since English is now the default!)
     $onboarding_url = "https://axelsson.graphics/en/onboarding";
     $onboarding_title = "Don't have an Agent ID or Client Slug yet? 🤔";
@@ -157,6 +175,10 @@ function axgai_options_page() {
 
         $pricing_title = "Uppgradera till Premium & ta bort alla begränsningar! 🚀💸";
         $pricing_desc = "Din 30-dagars testperiod är aktiv med en gräns på 50 förfrågningar/dygn. Välj ett av våra premium-paket nedan för att låsa upp obegränsade meddelanden, skräddarsydd PDF-träning och dedikerad personlig support!";
+        $bronze_price_tag = "10 €";
+        $silver_price_tag = "24,90 €";
+        $gold_price_tag   = "49 €";
+        $price_period     = "/ mån";
         $bronze_title = "Brons (Bas)";
         $bronze_btn = "Uppgradera till Brons";
         $silver_title = "Silver (Proffs) ⭐";
@@ -205,6 +227,10 @@ function axgai_options_page() {
 
         $pricing_title = "Upgrade auf Premium & Unbegrenzt nutzen! 🚀💸";
         $pricing_desc = "Ihr kostenloser 30-Tage-Testzeitraum ist aktiv (Limit: 50 Anfragen/Tag). Wählen Sie eines unserer Premium-Pakete, um unbegrenzte Nachrichten, PDF-Training und Support freizuschalten!";
+        $bronze_price_tag = "10 €";
+        $silver_price_tag = "24,90 €";
+        $gold_price_tag   = "49 €";
+        $price_period     = "/ Monat";
         $bronze_title = "Bronze (Basis)";
         $bronze_btn = "Auf Bronze upgraden";
         $silver_title = "Silber (Profi) ⭐";
@@ -392,18 +418,22 @@ function axgai_options_page() {
                     <div style="flex: 1; min-width: 260px; max-width: 320px; background-color: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
                         <div>
                             <img src="<?php echo esc_url( plugins_url( 'assets/images/AxG_Bronz.png', __FILE__ ) ); ?>" style="width: 100%; height: auto; border-radius: 6px; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);" />
-                            <h4 style="margin: 0 0 5px 0; color: #38bdf8; font-size: 15px; font-weight: bold;"><?php echo esc_html( $bronze_title ); ?></h4>
+                            <h4 style="margin: 0 0 4px 0; color: #38bdf8; font-size: 15px; font-weight: bold;"><?php echo esc_html( $bronze_title ); ?></h4>
+                            <div style="font-size: 24px; font-weight: 800; color: #ffffff; margin-bottom: 12px; display: flex; align-items: baseline; gap: 4px;">
+                                <span><?php echo esc_html( $bronze_price_tag ); ?></span>
+                                <span style="font-size: 12px; font-weight: normal; color: #94a3b8;"><?php echo esc_html( $price_period ); ?></span>
+                            </div>
                             <ul style="margin: 0 0 15px 0; padding-left: 18px; font-size: 12px; color: #cbd5e1; line-height: 1.6;">
                                 <?php if ($language === 'sv') : ?>
-                                    <li>1 000 AI-svar / månad</li>
+                                    <li>1 500 AI-svar / månad</li>
                                     <li>Standard AI-träning</li>
                                     <li>E-postsupport</li>
                                 <?php elseif ($language === 'de') : ?>
-                                    <li>1.000 KI-Antworten / Monat</li>
+                                    <li>1.500 KI-Antworten / Monat</li>
                                     <li>Standard KI-Training</li>
                                     <li>E-Mail-Support</li>
                                 <?php else : ?>
-                                    <li>1,000 AI answers / month</li>
+                                    <li>1,500 AI answers / month</li>
                                     <li>Standard AI training</li>
                                     <li>Standard email support</li>
                                 <?php endif; ?>
@@ -417,7 +447,11 @@ function axgai_options_page() {
                     <div style="flex: 1; min-width: 260px; max-width: 320px; background-color: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
                         <div>
                             <img src="<?php echo esc_url( plugins_url( 'assets/images/AxG_Silver.png', __FILE__ ) ); ?>" style="width: 100%; height: auto; border-radius: 6px; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);" />
-                            <h4 style="margin: 0 0 5px 0; color: #38bdf8; font-size: 15px; font-weight: bold;"><?php echo esc_html( $silver_title ); ?></h4>
+                            <h4 style="margin: 0 0 4px 0; color: #38bdf8; font-size: 15px; font-weight: bold;"><?php echo esc_html( $silver_title ); ?></h4>
+                            <div style="font-size: 24px; font-weight: 800; color: #ffffff; margin-bottom: 12px; display: flex; align-items: baseline; gap: 4px;">
+                                <span><?php echo esc_html( $silver_price_tag ); ?></span>
+                                <span style="font-size: 12px; font-weight: normal; color: #94a3b8;"><?php echo esc_html( $price_period ); ?></span>
+                            </div>
                             <ul style="margin: 0 0 15px 0; padding-left: 18px; font-size: 12px; color: #cbd5e1; line-height: 1.6;">
                                 <?php if ($language === 'sv') : ?>
                                     <li>5 000 AI-svar / månad</li>
@@ -442,7 +476,11 @@ function axgai_options_page() {
                     <div style="flex: 1; min-width: 260px; max-width: 320px; background-color: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
                         <div>
                             <img src="<?php echo esc_url( plugins_url( 'assets/images/AxG_Gold.png', __FILE__ ) ); ?>" style="width: 100%; height: auto; border-radius: 6px; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);" />
-                            <h4 style="margin: 0 0 5px 0; color: #38bdf8; font-size: 15px; font-weight: bold;"><?php echo esc_html( $gold_title ); ?></h4>
+                            <h4 style="margin: 0 0 4px 0; color: #38bdf8; font-size: 15px; font-weight: bold;"><?php echo esc_html( $gold_title ); ?></h4>
+                            <div style="font-size: 24px; font-weight: 800; color: #ffffff; margin-bottom: 12px; display: flex; align-items: baseline; gap: 4px;">
+                                <span><?php echo esc_html( $gold_price_tag ); ?></span>
+                                <span style="font-size: 12px; font-weight: normal; color: #94a3b8;"><?php echo esc_html( $price_period ); ?></span>
+                            </div>
                             <ul style="margin: 0 0 15px 0; padding-left: 18px; font-size: 12px; color: #cbd5e1; line-height: 1.6;">
                                 <?php if ($language === 'sv') : ?>
                                     <li>Obegränsade AI-svar</li>
@@ -519,9 +557,9 @@ function axgai_enqueue_assets() {
         return; // Only load scripts if Agent ID is configured
     }
 
-    // Version bumped to '6.7.21' to force browser cache refreshing instantly
-    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.7.21' );
-    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.7.21', true );
+    // Version bumped to '6.7.22' to force browser cache refreshing instantly
+    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.7.22' );
+    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.7.22', true );
 
     // Safely serialize and pass local settings from PHP database directly to javascript
     wp_localize_script( 'axgai-script', 'axgai_settings', array(
