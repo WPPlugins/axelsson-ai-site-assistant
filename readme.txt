@@ -1,42 +1,37 @@
 === AxG AI Site Assistant ===
 Contributors: mathiasax
-Tags: ai assistant, chatbot, customer support, ecommerce, gemini
+Tags: chatbot, ai assistant, chat bubble, customer support, dialogflow
 Requires at least: 5.0
-Tested up to: 6.7
-Stable tag: 6.7.22
+Tested up to: 7.0.3
+Stable tag: 6.8.0
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-An elegant, floating AI Chatbot and Sales Assistant for your website. Answers visitor questions, provides 24/7 customer support, and boosts sales.
+An elegant, fully responsive floating AI Chatbot bubble for your WordPress site. Connects securely to our secure AI Search platform.
 
 == Description ==
 
-AxG AI Site Assistant transforms your website with an intelligent, 24/7 AI-powered floating assistant. Trained on your specific website content, products, and services, it instantly answers customer questions, guides visitors, and drives higher conversions.
+AxG AI Site Assistant is a beautiful, fully customizable floating chat bubble that connects securely to your personal AI chatbot. 
 
-Whether you run an e-commerce shop, a service business, or a corporate blog, AxG AI acts as your dedicated digital sales representative and support agent around the clock.
+With this plugin, you can easily embed your custom-trained AI assistant directly on your WordPress site to answer customer questions, book meetings, and handle support requests 24/7.
+
+= Secure Proxy Authentication =
+This plugin connects to a secure central API hosted at `https://europe-west3-wp-vertex-chatbot.cloudfunctions.net/generate_demo_chatbot` to relay chat messages securely. No private API keys or credentials are exposed to the browser, ensuring 100% security for your service quota.
 
 = Key Features =
-*   **24/7 Intelligent Support:** Answers questions about products, shipping, opening hours, and policies instantly.
-*   **Proactive Sales Triggers:** Boost conversions with smart automatic greetings triggered on Exit-Intent, deep scroll (>75%), or visitor inactivity.
-*   **Interactive Quick Questions:** Display click-to-ask chips for your most popular FAQs right at the top of the chat widget.
-*   **Complete Brand Customization:** Choose custom color themes, upload your own Avatar icon, and set custom header banners directly from your WordPress Media Library.
-*   **Knowledge Base Integration:** Easily configure business hours, phone number, and support email that the AI uses dynamically in its replies.
-*   **Ultra-Lightweight & Mobile-Optimized:** Built with pure vanilla JavaScript (no heavy jQuery/React dependencies) and features a native full-screen overlay for mobile devices.
-*   **Multi-Language Support:** Seamlessly understands and communicates in Swedish, English, German, and multiple other languages.
-*   **30-Day Free Trial:** Test the full experience risk-free with no credit card required.
-
-= Secure Proxy Architecture =
-This plugin connects to a secure central API hosted at `https://europe-west3-wp-vertex-chatbot.cloudfunctions.net/generate_demo_chatbot` to relay chat messages securely. No private API keys or sensitive credentials are ever exposed in public browser code, ensuring 100% security for your service quota.
+*   **Easy Installation:** Just enter your custom Agent ID in the admin settings.
+*   **Highly Responsive:** Beautiful floating bubble designed to look gorgeous on both mobile and desktop.
+*   **Polite Fallbacks:** Configured to always respond in Sweden, English, or German with professional fallback smalltalk.
+*   **Session Message Budgeting:** Safeguards your API quota automatically.
 
 == Installation ==
 
-1. Search for `AxG AI Site Assistant` directly in your WordPress Admin Dashboard under **Plugins > Add New**.
-2. Click **Install Now** and then **Activate**.
-3. Navigate to **Settings > AxG AI** in your WordPress sidebar.
-4. Enter your custom **Agent ID** (received during your 30-day trial onboarding) and customize your styling preferences.
-5. Click **Save Settings** – your AI assistant is immediately live on your site!
-6. *(Optional)* Place the shortcode `[axgai_chat]` anywhere on your site to render the bubble explicitly on a specific page.
+1.  Search for `AxG AI Site Assistant` directly in your WordPress Admin Dashboard under **Plugins > Add New**.
+2.  Click **Install Now** and then **Activate**.
+3.  Navigate to **Settings > AxG AI** in your WordPress sidebar.
+4.  Enter your custom **Agent ID**, **Language**, and styling preferences, then click **Save Settings**.
+5.  *(Optional)* Place the shortcode `[axgai_chat]` anywhere on your site to render the bubble explicitly on a specific page.
 
 == External services ==
 
@@ -51,23 +46,18 @@ This plugin connects to a third-party API to process and relay your website chat
 
 == Frequently Asked Questions ==
 
-= How do I get an Agent ID? =
-You can start a 30-day free trial directly at [axelsson.graphics](https://axelsson.graphics). Within seconds, your custom-trained bot is generated and your unique Agent ID is delivered to you.
+= Do I need a Google Cloud account? =
+No! You can generate a free 30-day trial bot directly on axelsson.graphics, receive your custom Agent ID, and paste it into this plugin to be live in seconds!
 
-= Do I need technical skills or a Google Cloud account? =
-Not at all. Everything is pre-configured and managed by Axelsson Graphics on Google Cloud Vertex AI. You only need to copy and paste your Agent ID into the plugin settings.
-
-= Can I customize the appearance to match my brand? =
-Yes! You can choose primary accent colors, upload your own brand logo/avatar, set custom header images, and customize suggested quick questions.
-
-= Is customer data secure? =
-Yes. All communication is routed securely via an authenticated proxy, protecting your website and visitors. The AI only uses publicly available information from your website.
+= Is my data secure? =
+Yes. All communication is routed securely via an authenticated proxy, protecting your site and your users.
 
 == Changelog ==
 
-= 6.7.22 =
-*   Enhancement: Added transparent tier pricing directly onto the checkout cards with localized European (€) and International ($ USD) currency support.
-*   Enhancement: Aligned plugin and asset versions to 6.7.22 for instant browser cache-busting.
+= 6.8.0 =
+* Feature: Refactored UI to use Shadow DOM for 100% CSS encapsulation, preventing theme conflicts.
+* Feature: Added support for horizontal product carousels within chat.
+* Feature: Improved UI interactions and graphical elements.
 
 = 6.7.21 =
 *   Enhancement: Migrated all Stripe checkout links to use your premium, custom branding checkout subdomain 'https://checkout.axelsson.graphics/' for a completely seamless white-label purchase flow!
