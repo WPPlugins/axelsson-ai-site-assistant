@@ -3,7 +3,7 @@ Contributors: mathiasax
 Tags: chatbot, ai assistant, chat bubble, customer support, dialogflow
 Requires at least: 5.0
 Tested up to: 7.0.3
-Stable tag: 6.8.1
+Stable tag: 6.8.2
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -53,6 +53,9 @@ No! You can generate a free 30-day trial bot directly on axelsson.graphics, rece
 Yes. All communication is routed securely via an authenticated proxy, protecting your site and your users.
 
 == Changelog ==
+
+= 6.8.2 =
+* Enhancement: Redesigned product carousel with centered product card alignment, narrower card width, and smooth pagination dots.
 
 = 6.8.1 =
 * Enhancement: Added pulsing typing indicator animation ("Svarar...") while waiting for AI response to improve user feedback.

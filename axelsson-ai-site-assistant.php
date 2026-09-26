@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AxG AI Site Assistant
  * Description: The elegant, floating AI Chatbot bubble for your website, securely connected to Axelsson Graphics AI service. [axgai_chat]
- * Version: 6.8.1
+ * Version: 6.8.2
  * Author: Axelsson Graphics
  * Author URI: https://axelsson.graphics
  * License: GPLv2 or later
@@ -519,9 +519,9 @@ function axgai_enqueue_assets() {
         return; // Only load scripts if Agent ID is configured
     }
 
-    // Version bumped to '6.8.1' to force browser cache refreshing instantly
-    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.8.1' );
-    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.8.1', true );
+    // Version bumped to '6.8.2' to force browser cache refreshing instantly
+    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.8.2' );
+    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.8.2', true );
 
     $q1 = get_option('axgai_quick_question_1');
     $q2 = get_option('axgai_quick_question_2');

@@ -439,44 +439,31 @@
                 }
                 .axg-carousel {
                     display: flex;
-                    gap: 16px;
+                    gap: 12px;
                     overflow-x: auto;
                     overflow-y: hidden;
-                    padding: 6px 4px 12px 4px;
+                    padding: 8px 10%;
                     scroll-snap-type: x mandatory;
-                    scrollbar-width: thin;
-                    scrollbar-color: #cbd5e1 #f1f5f9;
+                    scrollbar-width: none;
+                    -ms-overflow-style: none;
                     cursor: grab;
                     user-select: none;
                     -webkit-overflow-scrolling: touch;
                     scroll-behavior: smooth;
-                    scroll-padding: 0 5%;
+                }
+                .axg-carousel::-webkit-scrollbar {
+                    display: none;
                 }
                 .axg-carousel.axg-grabbing {
                     cursor: grabbing;
                     scroll-behavior: auto;
                     scroll-snap-type: none;
                 }
-                .axg-carousel::-webkit-scrollbar {
-                    height: 6px;
-                    display: block;
-                }
-                .axg-carousel::-webkit-scrollbar-track {
-                    background: #f1f5f9;
-                    border-radius: 4px;
-                }
-                .axg-carousel::-webkit-scrollbar-thumb {
-                    background: #cbd5e1;
-                    border-radius: 4px;
-                }
-                .axg-carousel::-webkit-scrollbar-thumb:hover {
-                    background: #94a3b8;
-                }
 
                 /* Nav arrows for Carousel */
                 .axg-carousel-nav {
                     position: absolute;
-                    top: 50%;
+                    top: 42%;
                     transform: translateY(-50%);
                     width: 32px;
                     height: 32px;
@@ -499,10 +486,10 @@
                     background: #f8fafc;
                 }
                 .axg-carousel-nav.prev {
-                    left: -8px;
+                    left: -4px;
                 }
                 .axg-carousel-nav.next {
-                    right: -8px;
+                    right: -4px;
                 }
                 .axg-carousel-nav.hidden {
                     display: none;
@@ -512,8 +499,11 @@
                     height: 18px;
                     fill: currentColor;
                 }
+
+                /* Product Card Width & Alignment */
                 .axg-product-card {
-                    flex: 0 0 calc(100% - 32px);
+                    flex: 0 0 215px;
+                    max-width: 82%;
                     scroll-snap-align: center;
                     background: #ffffff;
                     border: 1px solid #e2e8f0;
@@ -523,6 +513,32 @@
                     display: flex;
                     flex-direction: column;
                     transition: transform 0.2s;
+                }
+                .axg-product-card:hover { transform: translateY(-2px); }
+
+                /* Dots Pagination Below Carousel */
+                .axg-carousel-dots {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 6px;
+                    margin-top: 8px;
+                }
+                .axg-carousel-dots.hidden {
+                    display: none;
+                }
+                .axg-carousel-dot {
+                    width: 7px;
+                    height: 7px;
+                    border-radius: 50%;
+                    background: #cbd5e1;
+                    cursor: pointer;
+                    transition: all 0.25s ease;
+                }
+                .axg-carousel-dot.active {
+                    background: ${color};
+                    width: 18px;
+                    border-radius: 4px;
                 }
                 .axg-product-card:hover { transform: translateY(-2px); }
                 .axg-card-img {
@@ -1086,6 +1102,25 @@ const msgLink = this.config.messenger_link || '';
                 carousel.appendChild(this.renderProductCard(prod));
             });
 
+            // Dots pagination container
+            const dotsBar = document.createElement('div');
+            dotsBar.className = 'axg-carousel-dots';
+
+            const dotEls = [];
+            productList.forEach((_, idx) => {
+                const dot = document.createElement('span');
+                dot.className = `axg-carousel-dot${idx === 0 ? ' active' : ''}`;
+                dot.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const cards = carousel.querySelectorAll('.axg-product-card');
+                    if (cards[idx]) {
+                        cards[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    }
+                });
+                dotsBar.appendChild(dot);
+                dotEls.push(dot);
+            });
+
             // Prev & Next navigation buttons
             const prevBtn = document.createElement('button');
             prevBtn.className = 'axg-carousel-nav prev hidden';
@@ -1104,8 +1139,11 @@ const msgLink = this.config.messenger_link || '';
                 if (maxScroll <= 4) {
                     prevBtn.classList.add('hidden');
                     nextBtn.classList.add('hidden');
+                    dotsBar.classList.add('hidden');
                     return;
                 }
+                dotsBar.classList.remove('hidden');
+
                 if (carousel.scrollLeft <= 6) {
                     prevBtn.classList.add('hidden');
                 } else {
@@ -1116,23 +1154,50 @@ const msgLink = this.config.messenger_link || '';
                 } else {
                     nextBtn.classList.remove('hidden');
                 }
+
+                // Determine active product card for dots
+                const cards = carousel.querySelectorAll('.axg-product-card');
+                if (cards.length > 0) {
+                    const carouselCenter = carousel.scrollLeft + carousel.clientWidth / 2;
+                    let closestIdx = 0;
+                    let minDistance = Infinity;
+
+                    cards.forEach((card, idx) => {
+                        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+                        const dist = Math.abs(carouselCenter - cardCenter);
+                        if (dist < minDistance) {
+                            minDistance = dist;
+                            closestIdx = idx;
+                        }
+                    });
+
+                    dotEls.forEach((dot, idx) => {
+                        if (idx === closestIdx) {
+                            dot.classList.add('active');
+                        } else {
+                            dot.classList.remove('active');
+                        }
+                    });
+                }
             };
 
             prevBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                carousel.scrollBy({ left: -carousel.clientWidth, behavior: 'smooth' });
+                const cardWidth = carousel.querySelector('.axg-product-card')?.offsetWidth || 215;
+                carousel.scrollBy({ left: -(cardWidth + 12), behavior: 'smooth' });
                 setTimeout(updateNavState, 250);
             });
 
             nextBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                carousel.scrollBy({ left: carousel.clientWidth, behavior: 'smooth' });
+                const cardWidth = carousel.querySelector('.axg-product-card')?.offsetWidth || 215;
+                carousel.scrollBy({ left: cardWidth + 12, behavior: 'smooth' });
                 setTimeout(updateNavState, 250);
             });
 
             carousel.addEventListener('scroll', updateNavState, { passive: true });
 
-            // 1. Mouse Wheel Translation (vertical wheel over carousel scrolls horizontally)
+            // 1. Mouse Wheel Translation
             carousel.addEventListener('wheel', (e) => {
                 if (carousel.scrollWidth > carousel.clientWidth) {
                     if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
@@ -1188,8 +1253,8 @@ const msgLink = this.config.messenger_link || '';
             wrapper.appendChild(prevBtn);
             wrapper.appendChild(carousel);
             wrapper.appendChild(nextBtn);
+            wrapper.appendChild(dotsBar);
 
-            // Update nav state after images load or elements render
             setTimeout(updateNavState, 150);
             setTimeout(updateNavState, 500);
 
