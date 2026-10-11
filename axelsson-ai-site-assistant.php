@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AxG AI Site Assistant
  * Description: The elegant, floating AI Chatbot bubble for your website, securely connected to Axelsson Graphics AI service. [axgai_chat]
- * Version: 6.8.2
+ * Version: 6.8.4
  * Author: Axelsson Graphics
  * Author URI: https://axelsson.graphics
  * License: GPLv2 or later
@@ -53,6 +53,13 @@ function axgai_settings_init() {
     register_setting( 'axgai_settings_group', 'axgai_quick_question_3', array( 'sanitize_callback' => 'sanitize_text_field' ) );
     register_setting( 'axgai_settings_group', 'axgai_contact_info', array( 'sanitize_callback' => 'sanitize_textarea_field' ) );
     register_setting( 'axgai_settings_group', 'axgai_opening_hours', array( 'sanitize_callback' => 'sanitize_textarea_field' ) );
+    register_setting( 'axgai_settings_group', 'axgai_persona', array( 'sanitize_callback' => 'sanitize_textarea_field' ) );
+    register_setting( 'axgai_settings_group', 'axgai_header_font_family', array( 'sanitize_callback' => 'sanitize_text_field' ) );
+    register_setting( 'axgai_settings_group', 'axgai_header_font_size', array( 'sanitize_callback' => 'sanitize_text_field' ) );
+    register_setting( 'axgai_settings_group', 'axgai_chat_font_size', array( 'sanitize_callback' => 'sanitize_text_field' ) );
+    register_setting( 'axgai_settings_group', 'axgai_header_icon_url', array( 'sanitize_callback' => 'esc_url_raw' ) );
+    register_setting( 'axgai_settings_group', 'axgai_enable_quick_replies', array( 'sanitize_callback' => 'absint' ) );
+    register_setting( 'axgai_settings_group', 'axgai_widget_position', array( 'sanitize_callback' => 'sanitize_text_field' ) );
 }
 
 function axgai_options_page() {
@@ -267,6 +274,23 @@ function axgai_options_page() {
                             <td>
                                 <input type="text" name="axgai_slug" value="<?php echo esc_attr( get_option('axgai_slug') ); ?>" class="regular-text" style="width: 100%; max-width: 450px;" placeholder="e.g. domainname" />
                                 <p class="description" style="font-size: 11px;"><?php echo esc_html( $slug_desc ); ?></p>
+                            </td>
+                        </tr>
+
+                        <tr valign="top">
+                            <th scope="row" style="width: 150px; font-weight: bold;">AI Persona & System Prompt</th>
+                            <td>
+                                <div style="margin-bottom: 8px;">
+                                    <span style="font-size: 11px; font-weight: bold; color: #555; display: block; margin-bottom: 4px;">Quick Presets:</span>
+                                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                        <button type="button" class="button button-secondary button-small" onclick="document.getElementById('axgai_persona').value='You are an expert sales representative and product specialist. Proactively recommend matching products, highlight active discounts, and guide customers toward closing their purchases.';">🛍️ Pro Sales Representative</button>
+                                        <button type="button" class="button button-secondary button-small" onclick="document.getElementById('axgai_persona').value='You are a patient, friendly, and empathetic customer service assistant. Focus on resolving customer inquiries, explaining policies, and providing order assistance with extreme politeness.';">🎧 Customer Support</button>
+                                        <button type="button" class="button button-secondary button-small" onclick="document.getElementById('axgai_persona').value='You are an exclusive luxury shopping concierge. Speak with an elegant, polished tone and provide personalized recommendations for high-end clientele.';">💎 Luxury Concierge</button>
+                                        <button type="button" class="button button-secondary button-small" onclick="document.getElementById('axgai_persona').value='You are an energetic, fun, and enthusiastic sales assistant! Use engaging tone, emojis, and help customers discover amazing store offers.';">⚡ Energetic & Playful</button>
+                                    </div>
+                                </div>
+                                <textarea name="axgai_persona" id="axgai_persona" rows="3" class="large-text" style="width: 100%; max-width: 450px;" placeholder="Describe your chatbot's role and selling instructions..."><?php echo esc_textarea( get_option('axgai_persona', 'You are an engaging, friendly, and professional AI sales representative and customer support specialist for our store.') ); ?></textarea>
+                                <p class="description" style="font-size: 11px;">Configure custom instructions to guide how Gemini 2.5 Flash answers and sells your products.</p>
                             </td>
                         </tr>
                         
@@ -519,9 +543,9 @@ function axgai_enqueue_assets() {
         return; // Only load scripts if Agent ID is configured
     }
 
-    // Version bumped to '6.8.2' to force browser cache refreshing instantly
-    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.8.2' );
-    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.8.2', true );
+    // Version bumped to '6.8.3' to force browser cache refreshing instantly
+    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.8.4' );
+    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.8.4', true );
 
     $q1 = get_option('axgai_quick_question_1');
     $q2 = get_option('axgai_quick_question_2');

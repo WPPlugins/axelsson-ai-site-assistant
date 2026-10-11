@@ -413,22 +413,26 @@
                     color: #64748b;
                 }
                 .axg-typing-dots {
-                    display: flex;
+                    display: inline-flex;
                     align-items: center;
-                    gap: 4px;
+                    gap: 5px;
                 }
                 .axg-typing-dot {
-                    width: 6px;
-                    height: 6px;
+                    width: 8px;
+                    height: 8px;
+                    min-width: 8px;
+                    min-height: 8px;
+                    flex-shrink: 0;
                     background: ${color};
                     border-radius: 50%;
-                    animation: axgBlink 1.4s infinite ease-in-out both;
+                    display: inline-block;
+                    animation: axgBlink 1.2s infinite ease-in-out both;
                 }
                 .axg-typing-dot:nth-child(2) { animation-delay: 0.2s; }
                 .axg-typing-dot:nth-child(3) { animation-delay: 0.4s; }
                 @keyframes axgBlink {
-                    0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
-                    40% { opacity: 1; transform: scale(1.3); box-shadow: 0 0 6px ${color}; }
+                    0%, 80%, 100% { opacity: 0.3; transform: scale(0.85); }
+                    40% { opacity: 1; transform: scale(1.4); box-shadow: 0 0 8px ${color}; }
                 }
 
                 /* Product Carousel & Cards */
@@ -1018,6 +1022,7 @@ const msgLink = this.config.messenger_link || '';
 
         showTyping() {
             if (this.shadow.getElementById('axg-typing-indicator')) return;
+            this.typingStartTime = Date.now();
             const typing = document.createElement('div');
             typing.id = 'axg-typing-indicator';
             typing.className = 'axg-typing';
@@ -1027,7 +1032,12 @@ const msgLink = this.config.messenger_link || '';
             this.scrollToBottom();
         }
 
-        hideTyping() {
+        async hideTyping() {
+            const minShowMs = 700;
+            const elapsed = Date.now() - (this.typingStartTime || 0);
+            if (elapsed < minShowMs) {
+                await new Promise(r => setTimeout(r, minShowMs - elapsed));
+            }
             const el = this.shadow.getElementById('axg-typing-indicator');
             if (el) el.remove();
         }
@@ -1135,24 +1145,27 @@ const msgLink = this.config.messenger_link || '';
             nextBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>';
 
             const updateNavState = () => {
-                const maxScroll = carousel.scrollWidth - carousel.clientWidth;
-                if (maxScroll <= 4) {
-                    prevBtn.classList.add('hidden');
-                    nextBtn.classList.add('hidden');
+                if (productList.length <= 1) {
                     dotsBar.classList.add('hidden');
-                    return;
+                } else {
+                    dotsBar.classList.remove('hidden');
                 }
-                dotsBar.classList.remove('hidden');
 
-                if (carousel.scrollLeft <= 6) {
+                const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+                if (carousel.clientWidth > 0 && maxScroll <= 4) {
                     prevBtn.classList.add('hidden');
-                } else {
-                    prevBtn.classList.remove('hidden');
-                }
-                if (carousel.scrollLeft >= maxScroll - 6) {
                     nextBtn.classList.add('hidden');
-                } else {
-                    nextBtn.classList.remove('hidden');
+                } else if (carousel.clientWidth > 0) {
+                    if (carousel.scrollLeft <= 6) {
+                        prevBtn.classList.add('hidden');
+                    } else {
+                        prevBtn.classList.remove('hidden');
+                    }
+                    if (carousel.scrollLeft >= maxScroll - 6) {
+                        nextBtn.classList.add('hidden');
+                    } else {
+                        nextBtn.classList.remove('hidden');
+                    }
                 }
 
                 // Determine active product card for dots
@@ -1498,7 +1511,7 @@ openMessenger() {
                     responseData = json.reply;
                 }
 
-                this.hideTyping();
+                await this.hideTyping();
 
                 if (responseData) {
                     this.appendMessage(responseData, 'bot', null, true);
@@ -1509,7 +1522,7 @@ openMessenger() {
 
             } catch (err) {
                 console.error('Chat error:', err);
-                this.hideTyping();
+                await this.hideTyping();
                 const t = this.getTranslations();
                 this.appendMessage(t.error_conn, 'bot', null, false);
             }
