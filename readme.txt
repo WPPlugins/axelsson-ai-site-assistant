@@ -3,7 +3,7 @@ Contributors: mathiasax
 Tags: chatbot, ai assistant, chat bubble, customer support, dialogflow
 Requires at least: 5.0
 Tested up to: 7.0.3
-Stable tag: 6.8.4
+Stable tag: 6.8.5
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -53,6 +53,10 @@ No! You can generate a free 30-day trial bot directly on axelsson.graphics, rece
 Yes. All communication is routed securely via an authenticated proxy, protecting your site and your users.
 
 == Changelog ==
+
+= 6.8.5 =
+* Feature: Refined AI Persona & System Prompt configuration interface for clean, lightweight website integration.
+* Value: Seamlessly customize system instructions for Gemini 2.5 Flash on your WordPress site.
 
 = 6.8.4 =
 * Feature: Added AI Sales Persona & Custom System Prompt settings with 4 instant persona presets (Pro Sales, Customer Support, Luxury Concierge, Playful).
