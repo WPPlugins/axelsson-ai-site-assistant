@@ -3,7 +3,7 @@ Contributors: mathiasax
 Tags: chatbot, ai assistant, chat bubble, customer support, dialogflow
 Requires at least: 5.0
 Tested up to: 7.0.3
-Stable tag: 6.8.8
+Stable tag: 6.8.9
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -53,6 +53,11 @@ No! You can generate a free 30-day trial bot directly on axelsson.graphics, rece
 Yes. All communication is routed securely via an authenticated proxy, protecting your site and your users.
 
 == Changelog ==
+
+= 6.8.9 =
+* Feature: Added direct admin setting toggle for the 25-second Smart Cart/Checkout Nudge under Proactive Sales Triggers.
+* Feature: Added 1-Click Custom Q&A AI Training box directly inside the admin settings page.
+* Enhancement: General admin UI clarity and performance improvements.
 
 = 6.8.8 =
 * Feature: Zero-Config Auto-Connect on activation — automatically connects your website domain to your customized AI Agent, Client Slug, and Brand Theme Color with 1 click.

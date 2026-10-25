@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AxG AI Site Assistant
  * Description: The elegant, floating AI Chatbot bubble for your website, securely connected to Axelsson Graphics AI service. [axgai_chat]
- * Version: 6.8.8
+ * Version: 6.8.9
  * Author: Axelsson Graphics
  * Author URI: https://axelsson.graphics
  * License: GPLv2 or later
@@ -107,6 +107,7 @@ function axgai_settings_init() {
     register_setting( 'axgai_settings_group', 'axgai_trigger_inactivity', array( 'type' => 'boolean', 'sanitize_callback' => 'absint' ) );
     register_setting( 'axgai_settings_group', 'axgai_trigger_scroll', array( 'type' => 'boolean', 'sanitize_callback' => 'absint' ) );
     register_setting( 'axgai_settings_group', 'axgai_trigger_exit', array( 'type' => 'boolean', 'sanitize_callback' => 'absint' ) );
+    register_setting( 'axgai_settings_group', 'axgai_trigger_cart_nudge', array( 'type' => 'boolean', 'sanitize_callback' => 'absint' ) );
     register_setting( 'axgai_settings_group', 'axgai_quick_question_1', array( 'sanitize_callback' => 'sanitize_text_field' ) );
     register_setting( 'axgai_settings_group', 'axgai_quick_question_2', array( 'sanitize_callback' => 'sanitize_text_field' ) );
     register_setting( 'axgai_settings_group', 'axgai_quick_question_3', array( 'sanitize_callback' => 'sanitize_text_field' ) );
@@ -464,6 +465,21 @@ function axgai_options_page() {
                         </tr>
 
                         <tr valign="top">
+                            <th scope="row" style="width: 150px; font-weight: bold;">🧠 1-Click AI Training</th>
+                            <td>
+                                <textarea name="axgai_persona" id="axgai_persona" rows="3" style="width: 100%; max-width: 580px;" placeholder="Custom AI instructions &amp; Q&amp;A rules..."><?php echo esc_textarea( get_option('axgai_persona', '') ); ?></textarea>
+                                <div style="margin-top: 8px; max-width: 580px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 10px 12px;">
+                                    <div style="font-weight: 700; font-size: 12px; color: #92400e; margin-bottom: 6px;">➕ Lägg till Fråga &amp; Svar direkt i AI-instruktionerna <span style="background:#f59e0b;color:#fff;font-size:10px;padding:2px 6px;border-radius:99px;margin-left:4px;">NEW</span></div>
+                                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                        <input type="text" id="axgai_quick_qa_q" placeholder="Fråga (t.ex. Har ni öppet på lördagar?)" style="flex: 1; min-width: 160px; font-size: 12px;" />
+                                        <input type="text" id="axgai_quick_qa_a" placeholder="Svar (t.ex. Ja, kl 11-15!)" style="flex: 2; min-width: 200px; font-size: 12px;" />
+                                        <button type="button" class="button button-secondary" style="background: #d97706; border-color: #d97706; color: #fff; font-weight: 600;" onclick="var q=document.getElementById('axgai_quick_qa_q'),a=document.getElementById('axgai_quick_qa_a'),p=document.getElementById('axgai_persona');if(q.value.trim()&&a.value.trim()){p.value=(p.value.trim()+'\n- Kundfråga: &quot;'+q.value.trim()+'&quot; -> Svara: '+a.value.trim()).trim();q.value='';a.value='';}">➕ Lägg till svar</button>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr valign="top">
                             <th scope="row" style="width: 150px; font-weight: bold;"><?php echo esc_html( $triggers_title ); ?></th>
                             <td>
                                 <label style="display: block; margin-bottom: 10px; font-size: 13px;">
@@ -477,6 +493,10 @@ function axgai_options_page() {
                                 <label style="display: block; margin-bottom: 10px; font-size: 13px;">
                                     <input type="checkbox" name="axgai_trigger_exit" value="1" <?php checked( 1, get_option('axgai_trigger_exit', 0) ); ?> style="margin-right: 8px;" />
                                     <?php echo esc_html( $trigger_exit_lbl ); ?>
+                                </label>
+                                <label style="display: block; margin-bottom: 10px; font-size: 13px; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 8px 12px; border-radius: 6px; color: #065f46; font-weight: 600;">
+                                    <input type="checkbox" name="axgai_trigger_cart_nudge" value="1" <?php checked( 1, get_option('axgai_trigger_cart_nudge', 1) ); ?> style="margin-right: 8px;" />
+                                    🛍️ <?php echo $language === 'sv' ? 'Smart Varukorg/Kassa-trigger (25s) - Erbjuder proaktivt hjälp efter 25 sekunder på /cart eller /checkout.' : 'Smart Cart/Checkout Nudge (25s) - Proactively offers help after 25 seconds on /cart or /checkout.'; ?> <span style="background:#10b981;color:#fff;font-size:10px;padding:2px 6px;border-radius:99px;margin-left:4px;">NEW</span>
                                 </label>
                                 <p class="description" style="font-size: 11px; margin-top: 10px;"><?php echo esc_html( $triggers_desc ); ?></p>
                             </td>
@@ -626,9 +646,9 @@ function axgai_enqueue_assets() {
         return; // Only load scripts if Agent ID is configured
     }
 
-    // Version bumped to '6.8.8' to force browser cache refreshing instantly
-    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.8.8' );
-    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.8.8', true );
+    // Version bumped to '6.8.9' to force browser cache refreshing instantly
+    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.8.9' );
+    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.8.9', true );
 
     $q1 = get_option('axgai_quick_question_1');
     $q2 = get_option('axgai_quick_question_2');
@@ -654,6 +674,7 @@ function axgai_enqueue_assets() {
         'trigger_inactivity' => (int) get_option('axgai_trigger_inactivity', 0),
         'trigger_scroll'     => (int) get_option('axgai_trigger_scroll', 0),
         'trigger_exit'       => (int) get_option('axgai_trigger_exit', 0),
+        'trigger_cart_nudge' => (int) get_option('axgai_trigger_cart_nudge', 1),
         'enable_eye_tracking' => get_option('axgai_enable_eye_tracking', 1),
         'enable_voice_input'  => get_option('axgai_enable_voice_input', 1)
     ));
