@@ -3,7 +3,7 @@ Contributors: mathiasax
 Tags: chatbot, ai assistant, chat bubble, customer support, dialogflow
 Requires at least: 5.0
 Tested up to: 7.0.3
-Stable tag: 6.8.6
+Stable tag: 6.8.8
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -53,6 +53,17 @@ No! You can generate a free 30-day trial bot directly on axelsson.graphics, rece
 Yes. All communication is routed securely via an authenticated proxy, protecting your site and your users.
 
 == Changelog ==
+
+= 6.8.8 =
+* Feature: Zero-Config Auto-Connect on activation — automatically connects your website domain to your customized AI Agent, Client Slug, and Brand Theme Color with 1 click.
+* Feature: Smart Cart Abandonment Nudge and context-prefilled WhatsApp support handoff.
+* Enhancement: General stability, conversion attribution, and performance improvements.
+
+= 6.8.7 =
+* Feature: Interactive Mouse-Tracking Animated Mascot Eyes with real-time cursor tracking.
+* Feature: Web Speech API Voice Input microphone transcription button in chat input bar.
+* Feature: Automatic toggle button fallback to classic circular theme button when mascot animation is disabled.
+* Enhancement: General UI responsiveness, smooth pupil physics, and accessibility improvements.
 
 = 6.8.6 =
 * Feature: Refactored admin settings panel for clean, streamlined configuration.

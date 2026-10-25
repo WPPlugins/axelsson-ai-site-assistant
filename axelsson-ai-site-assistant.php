@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AxG AI Site Assistant
  * Description: The elegant, floating AI Chatbot bubble for your website, securely connected to Axelsson Graphics AI service. [axgai_chat]
- * Version: 6.8.6
+ * Version: 6.8.8
  * Author: Axelsson Graphics
  * Author URI: https://axelsson.graphics
  * License: GPLv2 or later
@@ -11,6 +11,65 @@
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
+}
+
+// --- Step 0: Zero-Config Auto-Connect on Activation ---
+register_activation_hook( __FILE__, 'axgai_activate_plugin' );
+
+function axgai_activate_plugin() {
+    axgai_try_auto_connect( false );
+}
+
+function axgai_try_auto_connect( $force = false ) {
+    $existing_agent = get_option( 'axgai_agent_id', '' );
+    if ( ! empty( $existing_agent ) && ! $force ) {
+        return true;
+    }
+
+    $site_url    = get_site_url();
+    $site_name   = get_bloginfo( 'name' );
+    $admin_email = get_option( 'admin_email', '' );
+    $locale      = function_exists( 'get_locale' ) ? get_locale() : 'sv_SE';
+
+    $response = wp_remote_post( 'https://europe-west3-wp-vertex-chatbot.cloudfunctions.net/generate_demo_chatbot?action=auto_connect_wp', array(
+        'method'    => 'POST',
+        'headers'   => array( 'Content-Type' => 'application/json' ),
+        'body'      => wp_json_encode( array(
+            'action'      => 'auto_connect_wp',
+            'site_url'    => $site_url,
+            'site_name'   => $site_name,
+            'admin_email' => $admin_email,
+            'language'    => substr( strtolower( $locale ), 0, 2 ),
+        ) ),
+        'timeout'   => 12,
+        'sslverify' => true,
+    ) );
+
+    if ( is_wp_error( $response ) ) {
+        return false;
+    }
+
+    $data = json_decode( wp_remote_retrieve_body( $response ), true );
+    if ( is_array( $data ) && ! empty( $data['ok'] ) && ! empty( $data['agent_id'] ) ) {
+        update_option( 'axgai_agent_id', sanitize_text_field( $data['agent_id'] ) );
+        if ( ! empty( $data['slug'] ) ) {
+            update_option( 'axgai_slug', sanitize_text_field( $data['slug'] ) );
+        }
+        if ( ! empty( $data['color_theme'] ) && ( $force || ! get_option( 'axgai_color_theme' ) ) ) {
+            $clean_hex = sanitize_hex_color( $data['color_theme'] );
+            if ( $clean_hex ) {
+                update_option( 'axgai_color_theme', $clean_hex );
+            }
+        }
+        if ( ! empty( $data['chat_title'] ) && ( $force || ! get_option( 'axgai_chat_title' ) ) ) {
+            update_option( 'axgai_chat_title', sanitize_text_field( $data['chat_title'] ) );
+        }
+        if ( ! empty( $data['language'] ) && ! get_option( 'axgai_language' ) ) {
+            update_option( 'axgai_language', sanitize_text_field( $data['language'] ) );
+        }
+        return true;
+    }
+    return false;
 }
 
 // --- Step 1: Register Settings & Admin Menu ---
@@ -226,6 +285,24 @@ function axgai_options_page() {
     $client_slug = get_option('axgai_slug', '');
     $client_email = get_option('axgai_contact_email', get_option('admin_email', ''));
 
+    // Handle 1-Click or Automatic Zero-Config Auto-Connect
+    $axgai_auto_notice = '';
+    if ( isset( $_GET['axgai_auto_connect'] ) && check_admin_referer( 'axgai_auto_connect_nonce' ) ) {
+        if ( axgai_try_auto_connect( true ) ) {
+            $client_slug = get_option( 'axgai_slug', '' );
+            $axgai_auto_notice = $language === 'sv'
+                ? '✅ Zero-Config Auto-Connect slutförd! Ditt Agent ID, Slug och Färgtema har hämtats automatiskt och chatten är nu 100 % aktiv.'
+                : '✅ Zero-Config Auto-Connect completed! Your Agent ID, Slug, and Color Theme were automatically configured and the chat is now 100% live.';
+        }
+    } elseif ( empty( get_option( 'axgai_agent_id', '' ) ) ) {
+        if ( axgai_try_auto_connect( false ) ) {
+            $client_slug = get_option( 'axgai_slug', '' );
+            $axgai_auto_notice = $language === 'sv'
+                ? '✨ Din hemsida har kopplats automatiskt (Zero-Config)! Ditt Agent ID och Slug har hämtats för din domän.'
+                : '✨ Your website was connected automatically (Zero-Config)! Your Agent ID and Slug were fetched for your domain.';
+        }
+    }
+
     // Conditionally build tracking arguments to prevent Stripe payment link crashes on empty values!
     $stripe_args = array();
     if ( ! empty( $client_slug ) ) {
@@ -241,12 +318,27 @@ function axgai_options_page() {
     ?>
     <div class="wrap" style="max-width: 1200px;">
         <h2><?php echo esc_html( $page_title ); ?></h2>
+
+        <?php if ( ! empty( $axgai_auto_notice ) ) : ?>
+            <div class="notice notice-success is-dismissible" style="margin: 15px 0; padding: 12px 15px; border-left-color: #10b981; background: #ecfdf5; border-radius: 6px;">
+                <p style="margin: 0; font-weight: bold; color: #065f46;"><?php echo esc_html( $axgai_auto_notice ); ?></p>
+            </div>
+        <?php endif; ?>
         
         <!-- Highly visible lead-generation & onboarding notice box (Fully localized!) -->
-        <div class="notice notice-info" style="margin: 20px 0; padding: 15px; border-left-color: #007bff; background-color: #fbfdff; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.02);">
-            <p style="font-size: 14px; margin: 0 0 10px 0; font-weight: bold; color: #007bff;"><?php echo esc_html( $onboarding_title ); ?></p>
-            <p style="font-size: 13px; margin: 0 0 15px 0; line-height: 1.5; color: #555555;"><?php echo esc_html( $onboarding_desc ); ?></p>
-            <a href="<?php echo esc_url( $onboarding_url ); ?>" target="_blank" class="button button-primary" style="background-color: #007bff; border-color: #007bff; font-weight: bold; text-shadow: none;"><?php echo esc_html( $onboarding_btn ); ?></a>
+        <div class="notice notice-info" style="margin: 20px 0; padding: 15px; border-left-color: #007bff; background-color: #fbfdff; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.02); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+            <div style="flex: 1; min-width: 280px;">
+                <p style="font-size: 14px; margin: 0 0 8px 0; font-weight: bold; color: #007bff;"><?php echo esc_html( $onboarding_title ); ?></p>
+                <p style="font-size: 13px; margin: 0; line-height: 1.5; color: #555555;"><?php echo esc_html( $onboarding_desc ); ?></p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'axgai_auto_connect', '1' ), 'axgai_auto_connect_nonce' ) ); ?>" class="button button-primary" style="background-color: #10b981; border-color: #10b981; font-weight: bold; text-shadow: none;">
+                    ⚡ <?php echo $language === 'sv' ? 'Auto-Koppla Hemsida (1 klick)' : 'Auto-Connect Site (1-Click)'; ?>
+                </a>
+                <a href="<?php echo esc_url( $onboarding_url ); ?>" target="_blank" class="button button-secondary" style="font-weight: bold;">
+                    <?php echo esc_html( $onboarding_btn ); ?>
+                </a>
+            </div>
         </div>
         
         <div style="margin-top: 20px;">
@@ -534,9 +626,9 @@ function axgai_enqueue_assets() {
         return; // Only load scripts if Agent ID is configured
     }
 
-    // Version bumped to '6.8.3' to force browser cache refreshing instantly
-    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.8.6' );
-    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.8.6', true );
+    // Version bumped to '6.8.8' to force browser cache refreshing instantly
+    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.8.8' );
+    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.8.8', true );
 
     $q1 = get_option('axgai_quick_question_1');
     $q2 = get_option('axgai_quick_question_2');
@@ -561,6 +653,8 @@ function axgai_enqueue_assets() {
         'quick_questions'=> $qq,
         'trigger_inactivity' => (int) get_option('axgai_trigger_inactivity', 0),
         'trigger_scroll'     => (int) get_option('axgai_trigger_scroll', 0),
-        'trigger_exit'       => (int) get_option('axgai_trigger_exit', 0)
+        'trigger_exit'       => (int) get_option('axgai_trigger_exit', 0),
+        'enable_eye_tracking' => get_option('axgai_enable_eye_tracking', 1),
+        'enable_voice_input'  => get_option('axgai_enable_voice_input', 1)
     ));
 }
