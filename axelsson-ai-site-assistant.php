@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AxG AI Site Assistant
  * Description: The elegant, floating AI Chatbot bubble for your website, securely connected to Axelsson Graphics AI service. [axgai_chat]
- * Version: 6.8.9
+ * Version: 6.8.11
  * Author: Axelsson Graphics
  * Author URI: https://axelsson.graphics
  * License: GPLv2 or later
@@ -31,17 +31,18 @@ function axgai_try_auto_connect( $force = false ) {
     $admin_email = get_option( 'admin_email', '' );
     $locale      = function_exists( 'get_locale' ) ? get_locale() : 'sv_SE';
 
-    $response = wp_remote_post( 'https://europe-west3-wp-vertex-chatbot.cloudfunctions.net/generate_demo_chatbot?action=auto_connect_wp', array(
+    $response = wp_remote_post( 'https://europe-west3-wp-vertex-chatbot.cloudfunctions.net/generate_demo_chatbot?action=auto_connect_wp&platform=wordpress', array(
         'method'    => 'POST',
         'headers'   => array( 'Content-Type' => 'application/json' ),
         'body'      => wp_json_encode( array(
             'action'      => 'auto_connect_wp',
+            'platform'    => 'wordpress',
             'site_url'    => $site_url,
             'site_name'   => $site_name,
             'admin_email' => $admin_email,
             'language'    => substr( strtolower( $locale ), 0, 2 ),
         ) ),
-        'timeout'   => 12,
+        'timeout'   => 25,
         'sslverify' => true,
     ) );
 
@@ -66,6 +67,9 @@ function axgai_try_auto_connect( $force = false ) {
         }
         if ( ! empty( $data['language'] ) && ! get_option( 'axgai_language' ) ) {
             update_option( 'axgai_language', sanitize_text_field( $data['language'] ) );
+        }
+        if ( ! empty( $data['contact_email'] ) && ! get_option( 'axgai_contact_email' ) ) {
+            update_option( 'axgai_contact_email', sanitize_email( $data['contact_email'] ) );
         }
         return true;
     }
@@ -642,13 +646,18 @@ add_action( 'wp_enqueue_scripts', 'axgai_enqueue_assets' );
 
 function axgai_enqueue_assets() {
     $agent_id = get_option('axgai_agent_id');
+    if ( ! $agent_id && ! get_transient( 'axgai_autoconnect_try' ) ) {
+        set_transient( 'axgai_autoconnect_try', 1, 10 * MINUTE_IN_SECONDS );
+        axgai_try_auto_connect( false );
+        $agent_id = get_option('axgai_agent_id');
+    }
     if ( ! $agent_id ) {
         return; // Only load scripts if Agent ID is configured
     }
 
-    // Version bumped to '6.8.9' to force browser cache refreshing instantly
-    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.8.9' );
-    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.8.9', true );
+    // Version bumped to '6.8.11' to force browser cache refreshing instantly
+    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.8.11' );
+    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.8.11', true );
 
     $q1 = get_option('axgai_quick_question_1');
     $q2 = get_option('axgai_quick_question_2');
@@ -667,6 +676,8 @@ function axgai_enqueue_assets() {
         'avatar_url'    => esc_url( get_option('axgai_avatar_url', '') ),
         'header_image_url' => esc_url( get_option('axgai_header_image_url', '') ),
         'slug'          => esc_js( get_option('axgai_slug', '') ),
+        'site_url'      => esc_url( get_site_url() ),
+        'persona'       => esc_js( get_option('axgai_persona', '') ),
         'contact_email' => esc_js( get_option('axgai_contact_email', 'hej@axelsson.graphics') ), // Pass dynamic contact email!
         'contact_info'  => esc_js( get_option('axgai_contact_info', '') ), // Pass custom contact info!
         'opening_hours' => esc_js( get_option('axgai_opening_hours', '') ), // Pass opening hours!
