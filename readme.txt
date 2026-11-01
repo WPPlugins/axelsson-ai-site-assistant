@@ -3,7 +3,7 @@ Contributors: mathiasax
 Tags: chatbot, ai assistant, chat bubble, customer support, dialogflow
 Requires at least: 5.0
 Tested up to: 7.0.3
-Stable tag: 6.8.11
+Stable tag: 6.8.13
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -17,7 +17,7 @@ AxG AI Site Assistant is a beautiful, fully customizable floating chat bubble th
 With this plugin, you can easily embed your custom-trained AI assistant directly on your WordPress site to answer customer questions, book meetings, and handle support requests 24/7.
 
 = Secure Proxy Authentication =
-This plugin connects to a secure central API hosted at `https://europe-west3-wp-vertex-chatbot.cloudfunctions.net/generate_demo_chatbot` to relay chat messages securely. No private API keys or credentials are exposed to the browser, ensuring 100% security for your service quota.
+This plugin connects to a secure central API hosted at `https://api.axelsson.graphics/v1/gateway` to relay chat messages securely. No private API keys or credentials are exposed to the browser, ensuring 100% security for your service quota.
 
 = Key Features =
 *   **Easy Installation:** Just enter your custom Agent ID in the admin settings.
@@ -38,7 +38,7 @@ This plugin connects to a secure central API hosted at `https://europe-west3-wp-
 This plugin connects to a third-party API to process and relay your website chat conversations securely.
 
 - **Service Name:** Axelsson Graphics AI Platform
-- **Endpoint URL:** `https://europe-west3-wp-vertex-chatbot.cloudfunctions.net`
+- **Endpoint URL:** `https://api.axelsson.graphics/v1/gateway`
 - **Why it is used:** Relays the website visitor's chat messages to our secure AI Search platform to generate AI search responses securely, protecting your server credentials from being exposed in public front-end code.
 - **Data sent:** Relays the raw chat messages typed by the visitor, their selected session ID, and the configured language code. No personal identifying information (PII) is sent unless typed by the user.
 - **Terms of Service:** [Axelsson Graphics Terms of Service](https://axelsson.graphics/terms/)
@@ -53,6 +53,12 @@ No! You can generate a free 30-day trial bot directly on axelsson.graphics, rece
 Yes. All communication is routed securely via an authenticated proxy, protecting your site and your users.
 
 == Changelog ==
+
+= 6.8.13 =
+* Enhancement: Routed API gateway and AI-to-AI Agentic Commerce discovery manifests through `https://api.axelsson.graphics/v1/`.
+
+= 6.8.12 =
+* Enhancement: Improved mobile viewport responsiveness, theme color rendering, and browser storage compatibility in strict privacy modes.
 
 = 6.8.11 =
 * Feature: Added persistent visit session state across page navigations and improved contextual awareness.

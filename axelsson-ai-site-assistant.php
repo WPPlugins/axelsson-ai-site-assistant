@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AxG AI Site Assistant
  * Description: The elegant, floating AI Chatbot bubble for your website, securely connected to Axelsson Graphics AI service. [axgai_chat]
- * Version: 6.8.11
+ * Version: 6.8.13
  * Author: Axelsson Graphics
  * Author URI: https://axelsson.graphics
  * License: GPLv2 or later
@@ -31,7 +31,7 @@ function axgai_try_auto_connect( $force = false ) {
     $admin_email = get_option( 'admin_email', '' );
     $locale      = function_exists( 'get_locale' ) ? get_locale() : 'sv_SE';
 
-    $response = wp_remote_post( 'https://europe-west3-wp-vertex-chatbot.cloudfunctions.net/generate_demo_chatbot?action=auto_connect_wp&platform=wordpress', array(
+    $response = wp_remote_post( 'https://api.axelsson.graphics/v1/gateway?action=auto_connect_wp&platform=wordpress', array(
         'method'    => 'POST',
         'headers'   => array( 'Content-Type' => 'application/json' ),
         'body'      => wp_json_encode( array(
@@ -655,9 +655,9 @@ function axgai_enqueue_assets() {
         return; // Only load scripts if Agent ID is configured
     }
 
-    // Version bumped to '6.8.11' to force browser cache refreshing instantly
-    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.8.11' );
-    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.8.11', true );
+    // Version bumped to '6.8.13' to force browser cache refreshing instantly
+    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.8.13' );
+    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.8.13', true );
 
     $q1 = get_option('axgai_quick_question_1');
     $q2 = get_option('axgai_quick_question_2');
