@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AxG AI Site Assistant
  * Description: The elegant, floating AI Chatbot bubble for your website, securely connected to Axelsson Graphics AI service. [axgai_chat]
- * Version: 6.8.13
+ * Version: 6.8.14
  * Author: Axelsson Graphics
  * Author URI: https://axelsson.graphics
  * License: GPLv2 or later
@@ -124,6 +124,15 @@ function axgai_settings_init() {
     register_setting( 'axgai_settings_group', 'axgai_header_icon_url', array( 'sanitize_callback' => 'esc_url_raw' ) );
     register_setting( 'axgai_settings_group', 'axgai_enable_quick_replies', array( 'sanitize_callback' => 'absint' ) );
     register_setting( 'axgai_settings_group', 'axgai_widget_position', array( 'sanitize_callback' => 'sanitize_text_field' ) );
+    register_setting( 'axgai_settings_group', 'axgai_widget_button_shape', array( 'sanitize_callback' => 'sanitize_text_field' ) );
+    register_setting( 'axgai_settings_group', 'axgai_widget_button_text', array( 'sanitize_callback' => 'sanitize_text_field' ) );
+    register_setting( 'axgai_settings_group', 'axgai_widget_button_size', array( 'sanitize_callback' => 'sanitize_text_field' ) );
+    register_setting( 'axgai_settings_group', 'axgai_widget_button_effect', array( 'sanitize_callback' => 'sanitize_text_field' ) );
+    register_setting( 'axgai_settings_group', 'axgai_chat_theme', array( 'sanitize_callback' => 'sanitize_text_field' ) );
+    register_setting( 'axgai_settings_group', 'axgai_chat_width', array( 'sanitize_callback' => 'sanitize_text_field' ) );
+    register_setting( 'axgai_settings_group', 'axgai_chat_radius', array( 'sanitize_callback' => 'sanitize_text_field' ) );
+    register_setting( 'axgai_settings_group', 'axgai_chat_bg_style', array( 'sanitize_callback' => 'sanitize_text_field' ) );
+    register_setting( 'axgai_settings_group', 'axgai_chat_entrance_animation', array( 'sanitize_callback' => 'sanitize_text_field' ) );
 }
 
 function axgai_options_page() {
@@ -469,6 +478,96 @@ function axgai_options_page() {
                         </tr>
 
                         <tr valign="top">
+                            <th scope="row" style="width: 150px; font-weight: bold;">Button &amp; Window Style</th>
+                            <td>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; max-width: 580px;">
+                                    <div>
+                                        <label style="display:block;font-size:11px;font-weight:600;color:#475569;margin-bottom:3px;">Button Shape</label>
+                                        <select name="axgai_widget_button_shape" style="width:100%;">
+                                            <option value="shape-circle" <?php selected( get_option('axgai_widget_button_shape', 'shape-circle'), 'shape-circle' ); ?>>Circle (Standard)</option>
+                                            <option value="shape-rounded" <?php selected( get_option('axgai_widget_button_shape', 'shape-circle'), 'shape-rounded' ); ?>>Soft Rounded</option>
+                                            <option value="shape-square" <?php selected( get_option('axgai_widget_button_shape', 'shape-circle'), 'shape-square' ); ?>>Square</option>
+                                            <option value="shape-pill" <?php selected( get_option('axgai_widget_button_shape', 'shape-circle'), 'shape-pill' ); ?>>Pill (With Text)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label style="display:block;font-size:11px;font-weight:600;color:#475569;margin-bottom:3px;">Button Text (Pill)</label>
+                                        <input type="text" name="axgai_widget_button_text" value="<?php echo esc_attr( get_option('axgai_widget_button_text', 'Chat with us') ); ?>" style="width:100%;" />
+                                    </div>
+                                    <div>
+                                        <label style="display:block;font-size:11px;font-weight:600;color:#475569;margin-bottom:3px;">Button Size</label>
+                                        <select name="axgai_widget_button_size" style="width:100%;">
+                                            <option value="50px" <?php selected( get_option('axgai_widget_button_size', '60px'), '50px' ); ?>>Compact (50px)</option>
+                                            <option value="60px" <?php selected( get_option('axgai_widget_button_size', '60px'), '60px' ); ?>>Standard (60px)</option>
+                                            <option value="70px" <?php selected( get_option('axgai_widget_button_size', '60px'), '70px' ); ?>>Large (70px)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label style="display:block;font-size:11px;font-weight:600;color:#475569;margin-bottom:3px;">Button Effect</label>
+                                        <select name="axgai_widget_button_effect" style="width:100%;">
+                                            <option value="effect-none" <?php selected( get_option('axgai_widget_button_effect', 'effect-none'), 'effect-none' ); ?>>None (Solid)</option>
+                                            <option value="effect-radar" <?php selected( get_option('axgai_widget_button_effect', 'effect-none'), 'effect-radar' ); ?>>📡 Radar Pulse</option>
+                                            <option value="effect-pulse" <?php selected( get_option('axgai_widget_button_effect', 'effect-none'), 'effect-pulse' ); ?>>💓 Heartbeat</option>
+                                            <option value="effect-wiggle" <?php selected( get_option('axgai_widget_button_effect', 'effect-none'), 'effect-wiggle' ); ?>>🔔 Wiggle Bell</option>
+                                            <option value="effect-spinner" <?php selected( get_option('axgai_widget_button_effect', 'effect-none'), 'effect-spinner' ); ?>>🌈 RGB Halo</option>
+                                            <option value="effect-shine" <?php selected( get_option('axgai_widget_button_effect', 'effect-none'), 'effect-shine' ); ?>>✨ Mirror Shine</option>
+                                            <option value="effect-glass" <?php selected( get_option('axgai_widget_button_effect', 'effect-none'), 'effect-glass' ); ?>>🪟 Frosted Glass</option>
+                                            <option value="effect-neon" <?php selected( get_option('axgai_widget_button_effect', 'effect-none'), 'effect-neon' ); ?>>💡 Neon Glow</option>
+                                            <option value="effect-hologram" <?php selected( get_option('axgai_widget_button_effect', 'effect-none'), 'effect-hologram' ); ?>>🦄 Hologram</option>
+                                            <option value="effect-sparkles" <?php selected( get_option('axgai_widget_button_effect', 'effect-none'), 'effect-sparkles' ); ?>>⭐ AI Sparkles</option>
+                                            <option value="effect-3d" <?php selected( get_option('axgai_widget_button_effect', 'effect-none'), 'effect-3d' ); ?>>🕹️ 3D Push</option>
+                                            <option value="effect-morph" <?php selected( get_option('axgai_widget_button_effect', 'effect-none'), 'effect-morph' ); ?>>💧 Liquid Blob</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label style="display:block;font-size:11px;font-weight:600;color:#475569;margin-bottom:3px;">Window Theme</label>
+                                        <select name="axgai_chat_theme" style="width:100%;">
+                                            <option value="light" <?php selected( get_option('axgai_chat_theme', 'light'), 'light' ); ?>>☀️ Light Theme</option>
+                                            <option value="dark" <?php selected( get_option('axgai_chat_theme', 'light'), 'dark' ); ?>>🌙 Dark Theme</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label style="display:block;font-size:11px;font-weight:600;color:#475569;margin-bottom:3px;">Window Width</label>
+                                        <select name="axgai_chat_width" style="width:100%;">
+                                            <option value="340px" <?php selected( get_option('axgai_chat_width', '390px'), '340px' ); ?>>Compact (340px)</option>
+                                            <option value="390px" <?php selected( get_option('axgai_chat_width', '390px'), '390px' ); ?>>Standard (390px)</option>
+                                            <option value="440px" <?php selected( get_option('axgai_chat_width', '390px'), '440px' ); ?>>Wide (440px)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label style="display:block;font-size:11px;font-weight:600;color:#475569;margin-bottom:3px;">Window Frame &amp; Radius</label>
+                                        <select name="axgai_chat_radius" style="width:100%;">
+                                            <option value="rounded" <?php selected( get_option('axgai_chat_radius', 'rounded'), 'rounded' ); ?>>Rounded (16px)</option>
+                                            <option value="extra-rounded" <?php selected( get_option('axgai_chat_radius', 'rounded'), 'extra-rounded' ); ?>>Extra Rounded (26px)</option>
+                                            <option value="square" <?php selected( get_option('axgai_chat_radius', 'rounded'), 'square' ); ?>>Square (4px)</option>
+                                            <option value="glass" <?php selected( get_option('axgai_chat_radius', 'rounded'), 'glass' ); ?>>🪟 Frosted Glass</option>
+                                            <option value="aurora" <?php selected( get_option('axgai_chat_radius', 'rounded'), 'aurora' ); ?>>🌌 Aurora Glow</option>
+                                            <option value="cyber" <?php selected( get_option('axgai_chat_radius', 'rounded'), 'cyber' ); ?>>⚡ Cyber Blue</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label style="display:block;font-size:11px;font-weight:600;color:#475569;margin-bottom:3px;">Header Gradient</label>
+                                        <select name="axgai_chat_bg_style" style="width:100%;">
+                                            <option value="solid" <?php selected( get_option('axgai_chat_bg_style', 'solid'), 'solid' ); ?>>Solid Theme Color</option>
+                                            <option value="sunset" <?php selected( get_option('axgai_chat_bg_style', 'solid'), 'sunset' ); ?>>🌅 Sunset Gradient</option>
+                                            <option value="ocean" <?php selected( get_option('axgai_chat_bg_style', 'solid'), 'ocean' ); ?>>🌊 Ocean Gradient</option>
+                                            <option value="neon" <?php selected( get_option('axgai_chat_bg_style', 'solid'), 'neon' ); ?>>🔮 Neon Violet</option>
+                                            <option value="aurora" <?php selected( get_option('axgai_chat_bg_style', 'solid'), 'aurora' ); ?>>🌲 Aurora Emerald</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label style="display:block;font-size:11px;font-weight:600;color:#475569;margin-bottom:3px;">Opening Animation</label>
+                                        <select name="axgai_chat_entrance_animation" style="width:100%;">
+                                            <option value="fade-up" <?php selected( get_option('axgai_chat_entrance_animation', 'fade-up'), 'fade-up' ); ?>>Fade Up</option>
+                                            <option value="spring" <?php selected( get_option('axgai_chat_entrance_animation', 'fade-up'), 'spring' ); ?>>Elastic Spring</option>
+                                            <option value="zoom" <?php selected( get_option('axgai_chat_entrance_animation', 'fade-up'), 'zoom' ); ?>>Zoom Pop</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr valign="top">
                             <th scope="row" style="width: 150px; font-weight: bold;">🧠 1-Click AI Training</th>
                             <td>
                                 <textarea name="axgai_persona" id="axgai_persona" rows="3" style="width: 100%; max-width: 580px;" placeholder="Custom AI instructions &amp; Q&amp;A rules..."><?php echo esc_textarea( get_option('axgai_persona', '') ); ?></textarea>
@@ -576,15 +675,15 @@ function axgai_options_page() {
                             <h4 style="margin: 0 0 5px 0; color: #38bdf8; font-size: 15px; font-weight: bold;"><?php echo esc_html( $gold_title ); ?></h4>
                             <ul style="margin: 0 0 15px 0; padding-left: 18px; font-size: 12px; color: #cbd5e1; line-height: 1.6;">
                                 <?php if ($language === 'sv') : ?>
-                                    <li>Obegränsade AI-svar</li>
+                                    <li>Upp till 25 000 AI-svar/mån</li>
                                     <li>Anpassat varumärke & logotyp</li>
                                     <li>24/7 personlig kontaktperson</li>
                                 <?php elseif ($language === 'de') : ?>
-                                    <li>Unbegrenzte KI-Antworten</li>
+                                    <li>Bis zu 25.000 KI-Antworten/Monat</li>
                                     <li>Eigenes Branding & Logo</li>
                                     <li>24/7 persönlicher Ansprechpartner</li>
                                 <?php else : ?>
-                                    <li>Unlimited AI answers</li>
+                                    <li>Up to 25,000 AI answers/month</li>
                                     <li>Custom branded design & avatar</li>
                                     <li>24/7 dedicated account manager</li>
                                 <?php endif; ?>
@@ -655,9 +754,9 @@ function axgai_enqueue_assets() {
         return; // Only load scripts if Agent ID is configured
     }
 
-    // Version bumped to '6.8.13' to force browser cache refreshing instantly
-    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.8.13' );
-    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.8.13', true );
+    // Version bumped to '6.8.14' to force browser cache refreshing instantly
+    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.8.14' );
+    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.8.14', true );
 
     $q1 = get_option('axgai_quick_question_1');
     $q2 = get_option('axgai_quick_question_2');
@@ -687,6 +786,15 @@ function axgai_enqueue_assets() {
         'trigger_exit'       => (int) get_option('axgai_trigger_exit', 0),
         'trigger_cart_nudge' => (int) get_option('axgai_trigger_cart_nudge', 1),
         'enable_eye_tracking' => get_option('axgai_enable_eye_tracking', 1),
-        'enable_voice_input'  => get_option('axgai_enable_voice_input', 1)
+        'enable_voice_input'  => get_option('axgai_enable_voice_input', 1),
+        'widget_button_shape' => esc_js( get_option('axgai_widget_button_shape', 'shape-circle') ),
+        'widget_button_text'  => esc_js( get_option('axgai_widget_button_text', 'Chat with us') ),
+        'widget_button_size'  => esc_js( get_option('axgai_widget_button_size', '60px') ),
+        'widget_button_effect'=> esc_js( get_option('axgai_widget_button_effect', 'effect-none') ),
+        'chat_theme'          => esc_js( get_option('axgai_chat_theme', 'light') ),
+        'chat_width'          => esc_js( get_option('axgai_chat_width', '390px') ),
+        'chat_radius'         => esc_js( get_option('axgai_chat_radius', 'rounded') ),
+        'chat_bg_style'       => esc_js( get_option('axgai_chat_bg_style', 'solid') ),
+        'chat_entrance_animation' => esc_js( get_option('axgai_chat_entrance_animation', 'fade-up') ),
     ));
 }
