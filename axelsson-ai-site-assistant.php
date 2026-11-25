@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AxG AI Site Assistant
  * Description: The elegant, floating AI Chatbot bubble for your website, securely connected to Axelsson Graphics AI service. [axgai_chat]
- * Version: 6.8.14
+ * Version: 6.8.15
  * Author: Axelsson Graphics
  * Author URI: https://axelsson.graphics
  * License: GPLv2 or later
@@ -71,6 +71,9 @@ function axgai_try_auto_connect( $force = false ) {
         if ( ! empty( $data['contact_email'] ) && ! get_option( 'axgai_contact_email' ) ) {
             update_option( 'axgai_contact_email', sanitize_email( $data['contact_email'] ) );
         }
+        if ( ! empty( $data['store_secret'] ) ) {
+            update_option( 'axgai_store_secret', sanitize_text_field( $data['store_secret'] ) );
+        }
         return true;
     }
     return false;
@@ -123,6 +126,7 @@ function axgai_settings_init() {
     register_setting( 'axgai_settings_group', 'axgai_chat_font_size', array( 'sanitize_callback' => 'sanitize_text_field' ) );
     register_setting( 'axgai_settings_group', 'axgai_header_icon_url', array( 'sanitize_callback' => 'esc_url_raw' ) );
     register_setting( 'axgai_settings_group', 'axgai_enable_quick_replies', array( 'sanitize_callback' => 'absint' ) );
+    register_setting( 'axgai_settings_group', 'axgai_enable_eye_tracking', array( 'type' => 'boolean', 'sanitize_callback' => 'absint' ) );
     register_setting( 'axgai_settings_group', 'axgai_widget_position', array( 'sanitize_callback' => 'sanitize_text_field' ) );
     register_setting( 'axgai_settings_group', 'axgai_widget_button_shape', array( 'sanitize_callback' => 'sanitize_text_field' ) );
     register_setting( 'axgai_settings_group', 'axgai_widget_button_text', array( 'sanitize_callback' => 'sanitize_text_field' ) );
@@ -133,6 +137,7 @@ function axgai_settings_init() {
     register_setting( 'axgai_settings_group', 'axgai_chat_radius', array( 'sanitize_callback' => 'sanitize_text_field' ) );
     register_setting( 'axgai_settings_group', 'axgai_chat_bg_style', array( 'sanitize_callback' => 'sanitize_text_field' ) );
     register_setting( 'axgai_settings_group', 'axgai_chat_entrance_animation', array( 'sanitize_callback' => 'sanitize_text_field' ) );
+    register_setting( 'axgai_settings_group', 'axgai_store_secret', array( 'sanitize_callback' => 'sanitize_text_field' ) );
 }
 
 function axgai_options_page() {
@@ -349,6 +354,9 @@ function axgai_options_page() {
                 <a href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'axgai_auto_connect', '1' ), 'axgai_auto_connect_nonce' ) ); ?>" class="button button-primary" style="background-color: #10b981; border-color: #10b981; font-weight: bold; text-shadow: none;">
                     ⚡ <?php echo $language === 'sv' ? 'Auto-Koppla Hemsida (1 klick)' : 'Auto-Connect Site (1-Click)'; ?>
                 </a>
+                <a href="<?php echo esc_url( 'https://api.axelsson.graphics/v1/gateway?action=sso_token&redirect=1&agent_id=' . urlencode( get_option('axgai_agent_id', '') ) . '&site_url=' . urlencode( get_site_url() ) . '&email=' . urlencode( get_option('admin_email', '') ) . '&store_secret=' . urlencode( get_option('axgai_store_secret', '') ) ); ?>" target="_blank" class="button button-primary" style="background-color: #3b82f6; border-color: #2563eb; font-weight: bold; text-shadow: none;">
+                    ↗ <?php echo $language === 'sv' ? 'Öppna AxG Flow Live-Inkorg' : 'Open AxG Flow Live Inbox'; ?>
+                </a>
                 <a href="<?php echo esc_url( $onboarding_url ); ?>" target="_blank" class="button button-secondary" style="font-weight: bold;">
                     <?php echo esc_html( $onboarding_btn ); ?>
                 </a>
@@ -564,6 +572,10 @@ function axgai_options_page() {
                                         </select>
                                     </div>
                                 </div>
+                                <label style="display: block; margin-top: 12px; font-size: 13px; max-width: 580px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 8px 12px; border-radius: 6px;">
+                                    <input type="checkbox" name="axgai_enable_eye_tracking" value="1" <?php checked( 1, get_option('axgai_enable_eye_tracking', 0) ); ?> style="margin-right: 6px;" />
+                                    👀 <?php echo $language === 'sv' ? 'Musföljande Animerade Ögon (Rörliga ögon i chattknappen)' : 'Enable Mouse-Tracking Animated Eyes (Interactive eyes in launcher button)'; ?>
+                                </label>
                             </td>
                         </tr>
 
@@ -754,9 +766,9 @@ function axgai_enqueue_assets() {
         return; // Only load scripts if Agent ID is configured
     }
 
-    // Version bumped to '6.8.14' to force browser cache refreshing instantly
-    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.8.14' );
-    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.8.14', true );
+    // Version bumped to '6.8.15' to force browser cache refreshing instantly
+    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.8.15' );
+    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.8.15', true );
 
     $q1 = get_option('axgai_quick_question_1');
     $q2 = get_option('axgai_quick_question_2');
@@ -785,7 +797,7 @@ function axgai_enqueue_assets() {
         'trigger_scroll'     => (int) get_option('axgai_trigger_scroll', 0),
         'trigger_exit'       => (int) get_option('axgai_trigger_exit', 0),
         'trigger_cart_nudge' => (int) get_option('axgai_trigger_cart_nudge', 1),
-        'enable_eye_tracking' => get_option('axgai_enable_eye_tracking', 1),
+        'enable_eye_tracking' => (int) get_option('axgai_enable_eye_tracking', 0),
         'enable_voice_input'  => get_option('axgai_enable_voice_input', 1),
         'widget_button_shape' => esc_js( get_option('axgai_widget_button_shape', 'shape-circle') ),
         'widget_button_text'  => esc_js( get_option('axgai_widget_button_text', 'Chat with us') ),
