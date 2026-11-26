@@ -8,22 +8,35 @@ Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-An elegant, fully responsive floating AI Chatbot bubble for your WordPress site. Connects securely to our secure AI Search platform.
+An elegant, responsive floating AI Sales & Support Chatbot for WordPress + AxG Flow Omnichannel Helpdesk. Real-time website scanning, Live Human Takeover, Meta Omnichannel (IG DM, Messenger, WhatsApp, Email) with 24/7 AI Auto-Reply, Voice Input, and 1-Click AI Training!
 
 == Description ==
 
-AxG AI Site Assistant is a beautiful, fully customizable floating chat bubble that connects securely to your personal AI chatbot. 
+**AxG AI Site Assistant** is a modern, customizable floating AI concierge and omnichannel support inbox for WordPress websites, powered by **Gemini 2.5 Flash**.
 
-With this plugin, you can easily embed your custom-trained AI assistant directly on your WordPress site to answer customer questions, book meetings, and handle support requests 24/7.
+Embed your custom-trained AI assistant in seconds to answer visitor questions, guide customers to the right pages or services, and manage all your customer conversations in one place 24/7.
 
-= Secure Proxy Authentication =
-This plugin connects to a secure central API hosted at `https://api.axelsson.graphics/v1/gateway` to relay chat messages securely. No private API keys or credentials are exposed to the browser, ensuring 100% security for your service quota.
+= AxG Flow Live Takeover & Meta Omnichannel Helpdesk =
+Jump directly from your WordPress Admin into **AxG Flow** with **1-Click Passwordless SSO** ("Open AxG Flow Live Inbox"):
+*   **Live Human Takeover (0-Token AI Pause):** Take over any active website chat in real time. The AI pauses immediately while your human reply streams directly into the visitor's chat window.
+*   **Full Meta Omnichannel & Support Email:** Manage **Web Chat, Instagram DM, Facebook Messenger, WhatsApp Cloud API, and Support Email (IMAP/SMTP)** in one unified, domain-isolated inbox.
+*   **24/7 Per-Channel AI Auto-Reply Pilot:** Choose per channel (Instagram DM, Facebook Messenger, WhatsApp Cloud API, Support Email) whether your AI Assistant should automatically reply to incoming messages using your site's knowledge base — and auto-pause whenever a human takes over.
 
 = Key Features =
-*   **Easy Installation:** Just enter your custom Agent ID in the admin settings.
-*   **Highly Responsive:** Beautiful floating bubble designed to look gorgeous on both mobile and desktop.
-*   **Polite Fallbacks:** Configured to always respond in Sweden, English, or German with professional fallback smalltalk.
-*   **Session Message Budgeting:** Safeguards your API quota automatically.
+*   **Zero-Config 1-Click Auto-Connect:** Automatically links your website domain to your Agent ID, Client Slug, and brand theme color on activation.
+*   **1-Click Custom Q&A AI Training:** Add custom question-and-answer rules directly from your WordPress settings page to train your AI instantly.
+*   **Voice Input & Visual Photo Search:** Built-in Web Speech microphone input and multimodal image understanding.
+*   **AI-to-AI Agentic Discovery (`llms.txt`):** Makes your website's core services and FAQs machine-readable for external AI agents (ChatGPT, Perplexity, Claude, Google AI).
+*   **12 Launcher Button Effects & Mouse-Tracking Animated Eyes:** Choose from Circle or Pill buttons, 12 visual effects (Radar, Pulse, Neon, Frosted Glass, Aurora, etc.), Light/Dark chat themes, and interactive mouse-tracking eyes.
+*   **Proactive Visitor Triggers:** Smart 25s Cart/Checkout Nudge, Exit-Intent, Deep Scroll (>75%), and 45s Inactivity triggers.
+*   **Secure Proxy Architecture & 13+ Languages:** All communication is routed securely via `https://api.axelsson.graphics/v1/gateway` with zero exposed API keys.
+
+= Plans & 30-Day Free Trial =
+Every site starts with a **30-day free trial** (no lock-in, cancel anytime with 1 click):
+*   **Bronze / Starter (€9.99/mo):** 1,500 AI msgs/mo, 1 read-only inbox seat, 1 site, real-time website scanning, voice input, custom persona & proactive triggers.
+*   **Silver / AxG Flow (€29.99/mo — Most Popular):** 5,000 AI msgs/mo, 2 operator seats, 1 site, AxG Flow Live Takeover Inbox (1-Click SSO, AI Copilot `Cmd+J`), and AI-to-AI Agentic Discovery (`llms.txt`).
+*   **Gold / Omnichannel Pro (€99.00/mo):** 25,000 AI msgs/mo, 8 operator seats, up to 5 sites, Full Meta Omnichannel (Instagram DM, Messenger, WhatsApp Cloud API & Support Email), **24/7 Per-Channel AI Auto-Reply** & optional white-label.
+*   **Scale / Agency (€249.00/mo):** 75,000 AI msgs/mo, 25 operator seats, up to 15 sites, outbound CRM/ERP Webhooks, CSV/Excel Export API & Priority SLA. (+€9/mo per extra seat on Silver/Gold/Scale).
 
 == Installation ==
 
