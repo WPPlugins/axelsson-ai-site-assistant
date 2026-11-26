@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AxG AI Site Assistant
  * Description: The elegant, floating AI Chatbot bubble for your website, securely connected to Axelsson Graphics AI service. [axgai_chat]
- * Version: 6.8.15
+ * Version: 6.8.16
  * Author: Axelsson Graphics
  * Author URI: https://axelsson.graphics
  * License: GPLv2 or later
@@ -622,102 +622,160 @@ function axgai_options_page() {
                 </form>
             </div>
             
-            <!-- Bottom Section: Gorgeous Full-Width Premium Stripe Checkout Panel -->
-            <div style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: #ffffff; padding: 35px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
-                <h3 style="color: #38bdf8; font-size: 20px; font-weight: bold; margin-top: 0; margin-bottom: 10px; text-align: center;"><?php echo esc_html( $pricing_title ); ?></h3>
-                <p style="font-size: 13px; line-height: 1.6; color: #cbd5e1; margin-bottom: 30px; text-align: center; max-width: 800px; margin-left: auto; margin-right: auto;"><?php echo esc_html( $pricing_desc ); ?></p>
-                
-                <!-- Layout all three cards side-by-side in a single row! -->
-                <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 20px; justify-content: center; align-items: stretch;">
-                    
-                    <!-- Bronze Card -->
-                    <div style="flex: 1; min-width: 260px; max-width: 320px; background-color: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
-                        <div>
-                            <img src="<?php echo esc_url( plugins_url( 'assets/images/AxG_Bronz.png', __FILE__ ) ); ?>" style="width: 100%; height: auto; border-radius: 6px; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);" />
-                            <h4 style="margin: 0 0 5px 0; color: #38bdf8; font-size: 15px; font-weight: bold;"><?php echo esc_html( $bronze_title ); ?></h4>
-                            <ul style="margin: 0 0 15px 0; padding-left: 18px; font-size: 12px; color: #cbd5e1; line-height: 1.6;">
-                                <?php if ($language === 'sv') : ?>
-                                    <li>1 000 AI-svar / månad</li>
-                                    <li>Standard AI-träning</li>
-                                    <li>E-postsupport</li>
-                                <?php elseif ($language === 'de') : ?>
-                                    <li>1.000 KI-Antworten / Monat</li>
-                                    <li>Standard KI-Training</li>
-                                    <li>E-Mail-Support</li>
-                                <?php else : ?>
-                                    <li>1,000 AI answers / month</li>
-                                    <li>Standard AI training</li>
-                                    <li>Standard email support</li>
-                                <?php endif; ?>
-                            </ul>
+            <!-- Compact Nordic Crisp Pricing & Plan Comparison Panel -->
+            <div style="background: #ffffff; border: 1px solid #e2e8f0; padding: 22px 24px; border-radius: 10px; box-shadow: 0 1px 3px rgba(15,23,42,0.03); margin-top: 24px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9;">
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <h3 style="color: #0f172a; font-size: 16px; font-weight: 700; margin: 0;">
+                                <?php echo $language === 'sv' ? 'Paket & AxG Flow-uppgradering' : 'Plans & AxG Flow Upgrades'; ?>
+                            </h3>
+                            <span style="background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;">
+                                <?php echo $language === 'sv' ? '30 dagars fri provperiod ingår' : '30-Day Free Trial Included'; ?>
+                            </span>
                         </div>
-                        <!-- Native Premium Checkout Button for Bronze (With dynamic Stripe tracking!) -->
-                        <a href="<?php echo esc_url( $bronze_tracking_url ); ?>" target="_blank" style="margin-top: 15px; display: block; background-color: #38bdf8; color: #0f172a; text-decoration: none; font-weight: bold; padding: 12px 15px; border-radius: 6px; font-size: 13px; text-align: center; box-shadow: 0 2px 5px rgba(56,189,248,0.1); transition: opacity 0.2s;"><?php echo esc_html( $bronze_btn ); ?></a>
+                        <p style="font-size: 12px; color: #64748b; margin: 4px 0 0 0;">
+                            <?php echo $language === 'sv'
+                                ? 'Ingen bindningstid • Avsluta när som helst med 1 klick • Extra handläggarsäten: +€9/mån på Silver, Gold & Scale'
+                                : 'No lock-in period • Cancel anytime with 1 click • Extra operator seats: +€9/mo on Silver, Gold & Scale'; ?>
+                        </p>
                     </div>
-                    
-                    <!-- Silver Card (⭐ Clean border, in-row!) -->
-                    <div style="flex: 1; min-width: 260px; max-width: 320px; background-color: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
-                        <div>
-                            <img src="<?php echo esc_url( plugins_url( 'assets/images/AxG_Silver.png', __FILE__ ) ); ?>" style="width: 100%; height: auto; border-radius: 6px; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);" />
-                            <h4 style="margin: 0 0 5px 0; color: #38bdf8; font-size: 15px; font-weight: bold;"><?php echo esc_html( $silver_title ); ?></h4>
-                            <ul style="margin: 0 0 15px 0; padding-left: 18px; font-size: 12px; color: #cbd5e1; line-height: 1.6;">
-                                <?php if ($language === 'sv') : ?>
-                                    <li>5 000 AI-svar / månad</li>
-                                    <li>Avancerad PDF- & hemsidesträning</li>
-                                    <li>Prioriterad support & chatt</li>
-                                <?php elseif ($language === 'de') : ?>
-                                    <li>5.000 KI-Antworten / Monat</li>
-                                    <li>Erweitertes PDF- & Website-Training</li>
-                                    <li>Priorisierter Support</li>
-                                <?php else : ?>
-                                    <li>5,000 AI answers / month</li>
-                                    <li>Advanced PDF/web training</li>
-                                    <li>Priority email & chat support</li>
-                                <?php endif; ?>
-                            </ul>
-                        </div>
-                        <!-- Native Premium Checkout Button for Silver (With dynamic Stripe tracking!) -->
-                        <a href="<?php echo esc_url( $silver_tracking_url ); ?>" target="_blank" style="margin-top: 15px; display: block; background-color: #38bdf8; color: #0f172a; text-decoration: none; font-weight: bold; padding: 12px 15px; border-radius: 6px; font-size: 13px; text-align: center; box-shadow: 0 2px 5px rgba(56,189,248,0.1); transition: opacity 0.2s;"><?php echo esc_html( $silver_btn ); ?></a>
-                    </div>
-                    
-                    <!-- Gold Card (Stripe Buy Button Integrated!) -->
-                    <div style="flex: 1; min-width: 260px; max-width: 320px; background-color: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
-                        <div>
-                            <img src="<?php echo esc_url( plugins_url( 'assets/images/AxG_Gold.png', __FILE__ ) ); ?>" style="width: 100%; height: auto; border-radius: 6px; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);" />
-                            <h4 style="margin: 0 0 5px 0; color: #38bdf8; font-size: 15px; font-weight: bold;"><?php echo esc_html( $gold_title ); ?></h4>
-                            <ul style="margin: 0 0 15px 0; padding-left: 18px; font-size: 12px; color: #cbd5e1; line-height: 1.6;">
-                                <?php if ($language === 'sv') : ?>
-                                    <li>Upp till 25 000 AI-svar/mån</li>
-                                    <li>Anpassat varumärke & logotyp</li>
-                                    <li>24/7 personlig kontaktperson</li>
-                                <?php elseif ($language === 'de') : ?>
-                                    <li>Bis zu 25.000 KI-Antworten/Monat</li>
-                                    <li>Eigenes Branding & Logo</li>
-                                    <li>24/7 persönlicher Ansprechpartner</li>
-                                <?php else : ?>
-                                    <li>Up to 25,000 AI answers/month</li>
-                                    <li>Custom branded design & avatar</li>
-                                    <li>24/7 dedicated account manager</li>
-                                <?php endif; ?>
-                            </ul>
-                        </div>
-                        <!-- Native Premium Checkout Button for Gold (With dynamic Stripe tracking!) -->
-                        <a href="<?php echo esc_url( $gold_tracking_url ); ?>" target="_blank" style="margin-top: 15px; display: block; background-color: #38bdf8; color: #0f172a; text-decoration: none; font-weight: bold; padding: 12px 15px; border-radius: 6px; font-size: 13px; text-align: center; box-shadow: 0 2px 5px rgba(56,189,248,0.1); transition: opacity 0.2s;"><?php echo esc_html( $gold_btn ); ?></a>
-                    </div>
-                    
+                    <a href="https://axelsson.graphics/auth" target="_blank" rel="noopener noreferrer" class="button button-secondary" style="font-size: 12px; font-weight: 600;">
+                        <?php echo $language === 'sv' ? 'Kundportal & Hantera Prenumeration ↗' : 'Customer Portal & Billing ↗'; ?>
+                    </a>
                 </div>
 
-                <!-- Legal disclaimer below cards -->
-                <p style="text-align: center; font-size: 11px; color: #94a3b8; margin-top: 25px; margin-bottom: 0; line-height: 1.5; max-width: 700px; margin-left: auto; margin-right: auto;">
-                    <?php if ($language === 'sv') : ?>
-                        Genom att uppgradera godkänner du våra <a href="https://axelsson.graphics/terms" target="_blank" style="color: #38bdf8; text-decoration: underline;">Användarvillkor</a> och vår krocksäkra <a href="https://axelsson.graphics/terms" target="_blank" style="color: #38bdf8; text-decoration: underline;">Fair Use Policy</a>. Vi stänger aldrig av din bot automatiskt vid tillfälliga trafiktoppar.
-                    <?php elseif ($language === 'de') : ?>
-                        Mit dem Upgrade akzeptieren Sie unsere <a href="https://axelsson.graphics/terms" target="_blank" style="color: #38bdf8; text-decoration: underline;">Nutzungsbedingungen</a> und unsere <a href="https://axelsson.graphics/terms" target="_blank" style="color: #38bdf8; text-decoration: underline;">Fair Use Policy</a>. Wir schalten Ihren Bot bei vorübergehenden Datenverkehrsspitzen nicht automatisch ab.
-                    <?php else : ?>
-                        By upgrading, you agree to our <a href="https://axelsson.graphics/terms" target="_blank" style="color: #38bdf8; text-decoration: underline;">Terms of Use</a> and our crash-proof <a href="https://axelsson.graphics/terms" target="_blank" style="color: #38bdf8; text-decoration: underline;">Fair Use Policy</a>. We never automatically disable your bot during temporary traffic spikes.
-                    <?php endif; ?>
-                </p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 14px; align-items: stretch;">
+                    <!-- Bronze Card -->
+                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;">
+                                <span style="font-size: 14px; font-weight: 700; color: #0f172a;">Bronze / Starter</span>
+                                <span style="font-size: 16px; font-weight: 800; color: #0f172a;">€9.99<span style="font-size: 11px; font-weight: 500; color: #64748b;"><?php echo $language === 'sv' ? '/mån' : '/mo'; ?></span></span>
+                            </div>
+                            <div style="font-size: 11px; font-weight: 600; color: #475569; background: #e2e8f0; display: inline-block; padding: 2px 8px; border-radius: 4px; margin-bottom: 12px;">
+                                <?php echo $language === 'sv' ? '1 500 AI-svar/mån • 1 lässäte • 1 sajt' : '1,500 AI msgs/mo • 1 read-only seat'; ?>
+                            </div>
+                            <ul style="margin: 0 0 14px 0; padding: 0; list-style: none; font-size: 12px; color: #334155; line-height: 1.65;">
+                                <?php if ( $language === 'sv' ) : ?>
+                                    <li>✓ Realtidsskanning av hemsida &amp; innehåll</li>
+                                    <li>✓ Röstinmatning &amp; visuell fotosökning</li>
+                                    <li>✓ Anpassad AI-persona &amp; snabbfrågor</li>
+                                    <li>✓ Automatisk FAQ &amp; proaktiva triggers</li>
+                                <?php else : ?>
+                                    <li>✓ Real-time website &amp; content scanning</li>
+                                    <li>✓ Voice input &amp; visual photo search</li>
+                                    <li>✓ Custom AI persona &amp; quick questions</li>
+                                    <li>✓ Auto FAQ &amp; proactive visitor triggers</li>
+                                <?php endif; ?>
+                            </ul>
+                        </div>
+                        <a href="<?php echo esc_url( $bronze_tracking_url ); ?>" target="_blank" style="display: block; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; text-decoration: none; font-weight: 600; padding: 8px 12px; border-radius: 6px; font-size: 12px; text-align: center;">
+                            <?php echo $language === 'sv' ? 'Välj Bronze (€9.99/mån)' : 'Choose Bronze (€9.99/mo)'; ?>
+                        </a>
+                    </div>
 
+                    <!-- Silver Card (Most Popular) -->
+                    <div style="background: #f0fdf4; border: 1.5px solid #10b981; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; position: relative;">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;">
+                                <span style="font-size: 14px; font-weight: 700; color: #065f46;">Silver / AxG Flow ⭐</span>
+                                <span style="font-size: 16px; font-weight: 800; color: #065f46;">€29.99<span style="font-size: 11px; font-weight: 500; color: #047857;"><?php echo $language === 'sv' ? '/mån' : '/mo'; ?></span></span>
+                            </div>
+                            <div style="font-size: 11px; font-weight: 600; color: #065f46; background: #d1fae5; display: inline-block; padding: 2px 8px; border-radius: 4px; margin-bottom: 12px;">
+                                <?php echo $language === 'sv' ? '5 000 AI-svar/mån • 2 säten • 1 sajt' : '5,000 AI msgs/mo • 2 seats • 1 site'; ?>
+                            </div>
+                            <ul style="margin: 0 0 14px 0; padding: 0; list-style: none; font-size: 12px; color: #064e3b; line-height: 1.65;">
+                                <?php if ( $language === 'sv' ) : ?>
+                                    <li>✓ Allt i Bronze + <strong>AxG Flow Live Takeover</strong></li>
+                                    <li>✓ 1-klicks SSO, AI Copilot (Cmd+J) &amp; notiser</li>
+                                    <li>✓ <strong>AI-to-AI Agentic Discovery</strong> (llms.txt)</li>
+                                    <li>✓ Avancerad PDF- &amp; kunskapsträning</li>
+                                <?php else : ?>
+                                    <li>✓ Everything in Bronze + <strong>Live Takeover</strong></li>
+                                    <li>✓ 1-Click SSO, AI Copilot (Cmd+J) &amp; notes</li>
+                                    <li>✓ <strong>AI-to-AI Agentic Discovery</strong> (llms.txt)</li>
+                                    <li>✓ Advanced PDF &amp; knowledge base training</li>
+                                <?php endif; ?>
+                            </ul>
+                        </div>
+                        <a href="<?php echo esc_url( $silver_tracking_url ); ?>" target="_blank" style="display: block; background: #10b981; color: #ffffff; text-decoration: none; font-weight: 700; padding: 8px 12px; border-radius: 6px; font-size: 12px; text-align: center;">
+                            <?php echo $language === 'sv' ? 'Välj Silver (€29.99/mån)' : 'Choose Silver (€29.99/mo)'; ?>
+                        </a>
+                    </div>
+
+                    <!-- Gold Card -->
+                    <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;">
+                                <span style="font-size: 14px; font-weight: 700; color: #1e1b4b;">Gold / Omnichannel</span>
+                                <span style="font-size: 16px; font-weight: 800; color: #1e1b4b;">€99.00<span style="font-size: 11px; font-weight: 500; color: #64748b;"><?php echo $language === 'sv' ? '/mån' : '/mo'; ?></span></span>
+                            </div>
+                            <div style="font-size: 11px; font-weight: 600; color: #3730a3; background: #e0e7ff; display: inline-block; padding: 2px 8px; border-radius: 4px; margin-bottom: 12px;">
+                                <?php echo $language === 'sv' ? '25 000 AI-svar/mån • 8 säten • 5 sajter' : '25,000 AI msgs/mo • 8 seats • 5 sites'; ?>
+                            </div>
+                            <ul style="margin: 0 0 14px 0; padding: 0; list-style: none; font-size: 12px; color: #334155; line-height: 1.65;">
+                                <?php if ( $language === 'sv' ) : ?>
+                                    <li>✓ Allt i Silver + <strong>Full Meta Omnichannel</strong></li>
+                                    <li>✓ IG DM, Messenger, WhatsApp &amp; Support-mejl</li>
+                                    <li>✓ <strong>24/7 AI Auto-Reply per kanal</strong></li>
+                                    <li>✓ Upp till 5 sajter &amp; valfri vitmärkning</li>
+                                <?php else : ?>
+                                    <li>✓ Everything in Silver + <strong>Meta Omnichannel</strong></li>
+                                    <li>✓ IG DM, Messenger, WhatsApp &amp; Support Email</li>
+                                    <li>✓ <strong>24/7 Per-Channel AI Auto-Reply</strong></li>
+                                    <li>✓ Up to 5 sites &amp; no "Powered by" branding</li>
+                                <?php endif; ?>
+                            </ul>
+                        </div>
+                        <a href="<?php echo esc_url( $gold_tracking_url ); ?>" target="_blank" style="display: block; background: #0f172a; color: #ffffff; text-decoration: none; font-weight: 600; padding: 8px 12px; border-radius: 6px; font-size: 12px; text-align: center;">
+                            <?php echo $language === 'sv' ? 'Välj Gold (€99/mån)' : 'Choose Gold (€99/mo)'; ?>
+                        </a>
+                    </div>
+
+                    <!-- Scale Card -->
+                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;">
+                                <span style="font-size: 14px; font-weight: 700; color: #0f172a;">Scale / Agency</span>
+                                <span style="font-size: 16px; font-weight: 800; color: #0f172a;">€249.00<span style="font-size: 11px; font-weight: 500; color: #64748b;"><?php echo $language === 'sv' ? '/mån' : '/mo'; ?></span></span>
+                            </div>
+                            <div style="font-size: 11px; font-weight: 600; color: #6b21a8; background: #f3e8ff; display: inline-block; padding: 2px 8px; border-radius: 4px; margin-bottom: 12px;">
+                                <?php echo $language === 'sv' ? '75 000 AI-svar/mån • 25 säten • 15 sajter' : '75,000 AI msgs/mo • 25 seats • 15 sites'; ?>
+                            </div>
+                            <ul style="margin: 0 0 14px 0; padding: 0; list-style: none; font-size: 12px; color: #334155; line-height: 1.65;">
+                                <?php if ( $language === 'sv' ) : ?>
+                                    <li>✓ Allt i Gold + <strong>upp till 15 sajter</strong></li>
+                                    <li>✓ <strong>CRM &amp; ERP Webhooks</strong> (Klaviyo/HubSpot)</li>
+                                    <li>✓ <strong>CSV / Excel Export API</strong> &amp; Executive SLA</li>
+                                    <li>✓ Enterprise (100 000+ svar/mån): Kontakta oss</li>
+                                <?php else : ?>
+                                    <li>✓ Everything in Gold + <strong>up to 15 sites</strong></li>
+                                    <li>✓ <strong>CRM &amp; ERP Webhooks</strong> (Klaviyo/HubSpot)</li>
+                                    <li>✓ <strong>CSV / Excel Export API</strong> &amp; Priority SLA</li>
+                                    <li>✓ Enterprise (100,000+ msgs/mo): Contact us</li>
+                                <?php endif; ?>
+                            </ul>
+                        </div>
+                        <a href="https://axelsson.graphics/auth" target="_blank" style="display: block; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; text-decoration: none; font-weight: 600; padding: 8px 12px; border-radius: 6px; font-size: 12px; text-align: center;">
+                            <?php echo $language === 'sv' ? 'Välj Scale (€249/mån)' : 'Choose Scale (€249/mo)'; ?>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Compact Legal & Self-Service Footer -->
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #f1f5f9; font-size: 11px; color: #64748b;">
+                    <span>
+                        <?php if ( $language === 'sv' ) : ?>
+                            Krocksäker <a href="https://axelsson.graphics/terms" target="_blank" style="color: #0284c7; text-decoration: none;">Fair Use Policy</a> &amp; <a href="https://axelsson.graphics/terms" target="_blank" style="color: #0284c7; text-decoration: none;">Användarvillkor</a> – vi stänger aldrig av din bot vid tillfälliga trafiktoppar.
+                        <?php else : ?>
+                            Crash-proof <a href="https://axelsson.graphics/terms" target="_blank" style="color: #0284c7; text-decoration: none;">Fair Use Policy</a> &amp; <a href="https://axelsson.graphics/terms" target="_blank" style="color: #0284c7; text-decoration: none;">Terms of Use</a> — we never disable your bot during temporary traffic spikes.
+                        <?php endif; ?>
+                    </span>
+                    <a href="https://axelsson.graphics/auth" target="_blank" style="color: #475569; text-decoration: underline;">
+                        <?php echo $language === 'sv' ? 'Hantera eller avsluta prenumeration (1 klick)' : 'Manage or cancel subscription (1 click)'; ?>
+                    </a>
+                </div>
             </div>
             
         </div>
@@ -766,9 +824,9 @@ function axgai_enqueue_assets() {
         return; // Only load scripts if Agent ID is configured
     }
 
-    // Version bumped to '6.8.15' to force browser cache refreshing instantly
-    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.8.15' );
-    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.8.15', true );
+    // Version bumped to '6.8.16' to force browser cache refreshing instantly
+    wp_enqueue_style( 'axgai-style', plugins_url( 'assets/css/style.css', __FILE__ ), array(), '6.8.16' );
+    wp_enqueue_script( 'axgai-script', plugins_url( 'assets/js/script.js', __FILE__ ), array(), '6.8.16', true );
 
     $q1 = get_option('axgai_quick_question_1');
     $q2 = get_option('axgai_quick_question_2');
